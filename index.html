@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wicked Lo — Lo Avila | Fotografía Editorial</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F5F4F0',
+                        ink: '#111111',
+                        charcoal: '#141414',
+                        surface: '#1C1C1C',
+                        muted: '#9A9A95',
+                        accent: '#FFE500',
+                    },
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                        helvetica: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilo base */
+        body {
+            background-color: #141414;
+            color: #F5F4F0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Cuadrícula arquitectónica sutil sobre fondo carbón */
+        .editorial-grid {
+            background-color: #141414;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 64px 64px;
+        }
+
+        /* Scrollbar minimalista */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #141414;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333333;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FFE500;
+        }
+
+        /* Hero display headline */
+        .hero-headline {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-weight: 700;
+            font-size: clamp(2.6rem, 7vw, 5.8rem);
+            letter-spacing: -0.04em;
+            word-spacing: -0.06em;
+            line-height: 0.94;
+        }
+
+        /* Botones de filtro activos */
+        .filter-btn .filter-dot {
+            opacity: 0.35;
+            transform: scale(0.8);
+            transition: all 0.2s ease;
+        }
+        .filter-btn.active {
+            background-color: #FFE500;
+            border-color: #FFE500;
+            color: #111111;
+        }
+        .filter-btn.active .filter-dot {
+            opacity: 1;
+            transform: scale(1);
+            background-color: #111111;
+        }
+
+        /* Transición suave en imágenes */
+        .gallery-card img {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+        }
+        .gallery-card:hover img:not(.blur-md) {
+            transform: scale(1.03);
+        }
+
+        /* Hero Carousel Crossfade */
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 850ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .hero-slide.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Zona Drag & Drop */
+        .dropzone-active {
+            border-color: #FFE500 !important;
+            background-color: rgba(255, 229, 0, 0.06) !important;
+        }
+
+        /* Micro-interacciones editoriales discretas */
+        .editorial-link-arrow {
+            display: inline-block;
+            transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        a:hover .editorial-link-arrow,
+        button:hover .editorial-link-arrow {
+            transform: translateX(4px);
+        }
+        .gallery-card {
+            transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .gallery-card:hover {
+            transform: translateY(-2px);
+        }
+        .quick-action-pill {
+            transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+        }
+        .quick-action-pill:active {
+            transform: scale(0.97);
+        }
+        .editorial-index {
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.24em;
+        }
+
+        /* Transiciones de modales */
+        #lightbox, #video-lightbox {
+            transition: opacity 0.2s ease;
+        }
+        #lightbox-img {
+            transition: opacity 0.2s ease;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-accent selection:text-ink">
+
+    <!-- ======================== 1. HEADER & NAVBAR ======================== -->
+    <header class="sticky top-0 z-50 bg-paper/95 backdrop-blur-md border-b border-ink/15 text-ink">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 sm:h-20 grid grid-cols-3 items-center">
+            <!-- Izquierda: Enlaces Desktop / Menú Móvil -->
+            <div class="flex items-center">
+                <button id="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" class="lg:hidden p-2 -ml-2 text-ink hover:bg-ink/5 transition-colors cursor-pointer">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+                <nav class="hidden lg:flex items-center gap-4 text-[11px] uppercase tracking-[0.2em] font-medium" aria-label="Navegación izquierda">
+                    <a href="#enfoque" class="hover:opacity-50 transition-opacity">Enfoque</a>
+                    <span class="w-1 h-1 rounded-full bg-ink/40 inline-block"></span>
+                    <a href="#galeria" class="hover:opacity-50 transition-opacity">Galería</a>
+                    <span class="w-1 h-1 rounded-full bg-ink/40 inline-block"></span>
+                    <a href="#reels" class="hover:opacity-50 transition-opacity">Reels</a>
+                    <span class="w-1 h-1 rounded-full bg-ink/40 inline-block"></span>
+                    <a href="#talleres" class="hover:opacity-50 transition-opacity">Talleres</a>
+                </nav>
+            </div>
+
+            <!-- Centro: Marca WICKED LO PH -->
+            <div class="flex flex-col items-center justify-center text-center border-x border-ink/15 h-full px-2 sm:px-6">
+                <a href="#inicio" class="flex flex-col items-center">
+                    <span class="font-helvetica font-bold text-sm sm:text-base tracking-[0.22em] uppercase leading-none text-ink">WICKED LO PH</span>
+                    <span class="text-[8px] sm:text-[9px] uppercase tracking-[0.34em] text-ink/60 mt-1">FOTOGRAFÍA</span>
+                </a>
+            </div>
+
+            <!-- Derecha: Enlaces Desktop + Gestionar -->
+            <div class="flex items-center justify-end gap-4">
+                <nav class="hidden lg:flex items-center gap-4 text-[11px] uppercase tracking-[0.2em] font-medium" aria-label="Navegación derecha">
+                    <a href="#sobre-mi" class="hover:opacity-50 transition-opacity">Sobre mí</a>
+                    <span class="w-1 h-1 rounded-full bg-ink/40 inline-block"></span>
+                    <a href="#contacto" class="hover:opacity-50 transition-opacity">Contacto</a>
+                    <span class="w-1 h-1 rounded-full bg-ink/40 inline-block"></span>
+                </nav>
+                <button type="button" onclick="openUploadModal()" class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-semibold px-3 sm:px-4 py-2 border border-ink/25 text-ink hover:bg-ink hover:text-accent transition-colors cursor-pointer whitespace-nowrap">
+                    Gestionar
+                </button>
+            </div>
+        </div>
+
+        <!-- Drawer Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-paper border-t border-ink/15 px-6 py-4">
+            <nav class="flex flex-col divide-y divide-ink/10 text-xs uppercase tracking-[0.22em] font-medium text-ink" aria-label="Navegación móvil">
+                <a href="#enfoque" class="mobile-link py-3.5 hover:opacity-60">Enfoque</a>
+                <a href="#galeria" class="mobile-link py-3.5 hover:opacity-60">Galería</a>
+                <a href="#reels" class="mobile-link py-3.5 hover:opacity-60">Reels</a>
+                <a href="#talleres" class="mobile-link py-3.5 hover:opacity-60">Talleres</a>
+                <a href="#sobre-mi" class="mobile-link py-3.5 hover:opacity-60">Sobre mí</a>
+                <a href="#contacto" class="mobile-link py-3.5 hover:opacity-60">Contacto</a>
+                <button type="button" onclick="openUploadModal(); closeMobileMenu();" class="mobile-link py-3.5 text-left font-semibold uppercase tracking-[0.22em] hover:opacity-60 cursor-pointer">
+                    + Gestionar Fotos
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ======================== 2. HERO BANNER (#F5F4F0 → #141414) ======================== -->
+    <section id="inicio" class="relative bg-paper text-ink pt-5 sm:pt-7 flex flex-col justify-between border-b border-ink/15 overflow-hidden">
+        <!-- Micro-etiquetas superiores en esquinas -->
+        <div class="max-w-[1440px] mx-auto w-full px-5 sm:px-8 flex items-center justify-between text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-ink/75 font-medium">
+            <span>MARACAIBO, VE</span>
+            <span>PORTFOLIO 2026</span>
+        </div>
+
+        <!-- Título centrado uniforme Helvetica Bold -->
+        <div class="max-w-[1440px] mx-auto w-full px-5 sm:px-8 pt-6 pb-4 sm:pt-8 sm:pb-6 text-center">
+            <h1 class="hero-headline uppercase text-ink select-none">
+                WICKED LO PHOTO
+            </h1>
+        </div>
+
+        <!-- Notas editoriales laterales sobre la foto -->
+        <div class="max-w-6xl mx-auto w-full px-5 sm:px-0 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2 text-xs text-ink/75">
+            <p class="max-w-[280px] leading-relaxed">
+                Moda editorial, pulso de backstage y cobertura de eventos con alto contraste.
+            </p>
+            <p class="max-w-[280px] leading-relaxed sm:text-right">
+                — Disponible para producciones, desfiles y campañas en Maracaibo y fuera.
+            </p>
+        </div>
+
+        <!-- Fotografía horizontal focal anclada FLUSH contra el borde inferior #141414 -->
+        <div class="max-w-6xl mx-auto w-full px-5 sm:px-0">
+            <div id="hero-carousel" class="relative w-full aspect-[16/9] sm:aspect-[16/8.5] overflow-hidden bg-ink border-x border-t border-ink/15 select-none" aria-roledescription="carousel" aria-label="Portada destacada de Wicked Lo">
+                <!-- Slides generados dinámicamente en orden aleatorio -->
+                <div id="hero-slides" class="absolute inset-0"></div>
+
+                <!-- Sutil gradiente inferior para garantizar legibilidad de dots y botón -->
+                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink/65 via-ink/20 to-transparent z-10"></div>
+
+                <!-- Puntos minimalistas de paginación (esquina inferior izquierda) -->
+                <div id="hero-dots" class="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 z-20 flex items-center gap-2.5" role="tablist" aria-label="Seleccionar fotografía de portada"></div>
+
+                <!-- Botón RESERVAR → dentro de la esquina inferior derecha -->
+                <a href="#contacto" class="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 z-20 inline-flex items-center gap-2 bg-[#F5F4F0] text-[#111111] hover:bg-[#FFE500] border border-[#111111]/20 px-5 py-2.5 text-xs uppercase tracking-widest font-semibold transition-colors">
+                    <span>RESERVAR</span>
+                    <span>→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== CONTENIDO PRINCIPAL (#141414 CON CUADRÍCULA) ======================== -->
+    <main class="editorial-grid text-paper">
+
+        <!-- ======================== 3. SECCIÓN [ ENFOQUE ] ======================== -->
+        <section id="enfoque" class="max-w-[1440px] mx-auto px-5 sm:px-8 py-12 md:py-16 border-b border-white/10">
+            <p class="text-[11px] font-mono uppercase tracking-[0.26em] text-muted mb-4">[ ENFOQUE ]</p>
+            <h2 class="font-helvetica font-bold uppercase text-paper tracking-tight leading-[1.02] max-w-4xl mb-10" style="font-size: clamp(1.85rem, 4vw, 3.3rem);">
+                Moda, eventos y lo que pasa en el backstage.
+            </h2>
+
+            <!-- 3 Pilares / Especialidades -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 bg-surface/70 border border-white/10 hover:border-accent/50 transition-colors">
+                    <span class="editorial-index text-[10px] font-mono uppercase text-accent">NO. 01</span>
+                    <h3 class="font-helvetica font-bold text-lg uppercase text-paper mt-3 mb-2">Moda &amp; Editorial</h3>
+                    <p class="text-sm text-muted font-light leading-relaxed">
+                        Lookbooks, campañas y series de estudio o exteriores con dirección visual limpia y carácter atemporal.
+                    </p>
+                </div>
+                <div class="p-6 bg-surface/70 border border-white/10 hover:border-accent/50 transition-colors">
+                    <span class="editorial-index text-[10px] font-mono uppercase text-accent">NO. 02</span>
+                    <h3 class="font-helvetica font-bold text-lg uppercase text-paper mt-3 mb-2">Backstage &amp; Reels</h3>
+                    <p class="text-sm text-muted font-light leading-relaxed">
+                        El ritmo real antes de salir a escena: estilismo, maquillaje, retratos espontáneos y clips verticales 9:16.
+                    </p>
+                </div>
+                <div class="p-6 bg-surface/70 border border-white/10 hover:border-accent/50 transition-colors">
+                    <span class="editorial-index text-[10px] font-mono uppercase text-accent">NO. 03</span>
+                    <h3 class="font-helvetica font-bold text-lg uppercase text-paper mt-3 mb-2">Eventos &amp; Pasarela</h3>
+                    <p class="text-sm text-muted font-light leading-relaxed">
+                        Cobertura cinematográfica de desfiles, lanzamientos y noches culturales con galerías privadas descargables.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== 4. SECCIÓN [ GALERÍA ] ======================== -->
+        <section id="galeria" class="max-w-[1440px] mx-auto px-5 sm:px-8 py-12 md:py-14 border-b border-white/10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div class="max-w-xl">
+                    <p id="album-kicker" class="text-[11px] font-mono uppercase tracking-[0.26em] text-muted mb-3">[ GALERÍA ]</p>
+                    <h2 id="album-title" class="font-helvetica font-bold text-2xl sm:text-4xl uppercase tracking-tight text-paper">
+                        Archivo Visual
+                    </h2>
+                    <p id="album-subtitle" class="text-sm text-muted font-light mt-2 leading-relaxed">
+                        Selección curada de editoriales de moda, momentos detrás de cámaras y cobertura de eventos.
+                    </p>
+                </div>
+
+                <!-- Barra de filtros + botón gestor -->
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                    <div id="filter-bar" class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar galería">
+                        <button type="button" data-filter="all" class="filter-btn active inline-flex items-center gap-2 px-4 py-2 border border-white/20 text-[11px] uppercase tracking-[0.2em] font-medium transition-all cursor-pointer">
+                            <span class="filter-dot w-1.5 h-1.5 rounded-full bg-accent"></span>
+                            <span>Todas</span>
+                        </button>
+                        <button type="button" data-filter="Moda" class="filter-btn inline-flex items-center gap-2 px-4 py-2 border border-white/20 text-paper/75 hover:border-white/50 text-[11px] uppercase tracking-[0.2em] font-medium transition-all cursor-pointer">
+                            <span class="filter-dot w-1.5 h-1.5 rounded-full bg-accent"></span>
+                            <span>Moda</span>
+                        </button>
+                        <button type="button" data-filter="Backstage" class="filter-btn inline-flex items-center gap-2 px-4 py-2 border border-white/20 text-paper/75 hover:border-white/50 text-[11px] uppercase tracking-[0.2em] font-medium transition-all cursor-pointer">
+                            <span class="filter-dot w-1.5 h-1.5 rounded-full bg-accent"></span>
+                            <span>Backstage</span>
+                        </button>
+                        <button type="button" data-filter="Eventos" class="filter-btn inline-flex items-center gap-2 px-4 py-2 border border-white/20 text-paper/75 hover:border-white/50 text-[11px] uppercase tracking-[0.2em] font-medium transition-all cursor-pointer">
+                            <span class="filter-dot w-1.5 h-1.5 rounded-full bg-accent"></span>
+                            <span>Eventos</span>
+                        </button>
+                    </div>
+
+                    <button type="button" onclick="openUploadModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2 border border-accent/60 text-accent hover:bg-accent hover:text-ink text-[11px] uppercase tracking-[0.2em] font-semibold transition-colors cursor-pointer whitespace-nowrap">
+                        SUBIR / GESTIONAR FOTOS
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid de fotografías -->
+            <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+                <!-- Generado por JavaScript -->
+            </div>
+        </section>
+
+        <!-- ======================== 5. SECCIÓN [ REELS / BACKSTAGE ] ======================== -->
+        <section id="reels" class="max-w-[1440px] mx-auto px-5 sm:px-8 py-12 md:py-14 border-b border-white/10">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <p class="text-[11px] font-mono uppercase tracking-[0.26em] text-muted mb-3">[ REELS / BACKSTAGE ]</p>
+                    <h2 class="font-helvetica font-bold text-2xl sm:text-4xl uppercase tracking-tight text-paper">
+                        Clips Verticales
+                    </h2>
+                    <p class="text-sm text-muted font-light mt-2 leading-relaxed max-w-xl">
+                        Secuencias 9:16 con autodetección en <span class="font-mono text-xs text-paper/75">assets/reels/</span> (<span class="font-mono text-xs text-paper/75">01.mp4</span> a <span class="font-mono text-xs text-paper/75">08.mp4</span>). Haz clic para reproducir en visor vertical.
+                    </p>
+                </div>
+                <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-accent border border-accent/40 px-3 py-1.5 w-fit">
+                    9:16 • MP4
+                </span>
+            </div>
+
+            <!-- Fila de 4 Reels verticales -->
+            <div id="reels-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <!-- Generado por JavaScript -->
+            </div>
+        </section>
+
+        <!-- ======================== 5B. SECCIÓN [ TALLERES ] ======================== -->
+        <section id="talleres" class="max-w-[1440px] mx-auto px-5 sm:px-8 py-12 md:py-14 border-b border-white/10">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <p class="text-[11px] font-mono uppercase tracking-[0.26em] text-muted mb-3">[ TALLERES ]</p>
+                    <h2 class="font-helvetica font-bold text-2xl sm:text-4xl uppercase tracking-tight text-paper">
+                        Formación &amp; Dirección Visual
+                    </h2>
+                    <p class="text-sm text-muted font-light mt-2 leading-relaxed max-w-xl">
+                        Sesiones prácticas enfocadas en iluminación editorial, narrativa de backstage y ritmo de pasarela. Cupos reducidos.
+                    </p>
+                </div>
+                <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-accent border border-accent/40 px-3 py-1.5 w-fit">
+                    PRESENCIAL &amp; INTENSIVOS
+                </span>
+            </div>
+
+            <div id="workshops-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Generado por JavaScript -->
+            </div>
+        </section>
+
+        <!-- ======================== 6. SECCIÓN [ SOBRE MÍ ] ======================== -->
+        <section id="sobre-mi" class="max-w-[1440px] mx-auto px-5 sm:px-8 py-12 md:py-14 border-b border-white/10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+                <div class="lg:col-span-6">
+                    <p class="text-[11px] font-mono uppercase tracking-[0.26em] text-muted mb-4">[ SOBRE MÍ ]</p>
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="data:image/jpeg;base64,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" alt="Lo Avila" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover object-top border border-white/20 hover:border-accent grayscale contrast-125 hover:grayscale-0 hover:contrast-100 transition-all duration-300 flex-shrink-0">
+                        <p class="font-helvetica font-bold text-sm sm:text-base tracking-[0.22em] uppercase text-paper">
+                            Lo Avila
+                        </p>
+                    </div>
+                    <p class="text-sm sm:text-base text-paper/80 font-light leading-relaxed mb-4 max-w-xl">
+                        Fotógrafo y videógrafo independiente radicado en Maracaibo, Venezuela. Mi trabajo se mueve entre la dirección editorial de moda, el ritmo auténtico del backstage y la cobertura atmosférica de eventos culturales y pasarelas.
+                    </p>
+                    <p class="text-sm text-muted font-light leading-relaxed max-w-xl">
+                        Menos artificio, más intención: alto contraste, encuadres honestos y secuencias pensadas para marcas, diseñadores y producciones que buscan imagen con identidad.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-6 flex flex-col gap-4 lg:pt-8">
+                    <p class="text-[10px] font-mono uppercase tracking-[0.26em] text-muted mb-1">Instagram</p>
+
+                    <a href="https://instagram.com/wickedlo.ph" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between p-5 bg-surface border border-white/10 hover:border-accent transition-colors">
+                        <div>
+                            <p class="font-helvetica font-bold text-base sm:text-lg text-paper group-hover:text-accent transition-colors">@wickedlo.ph</p>
+                            <p class="text-xs uppercase tracking-[0.2em] text-muted mt-1">Editorial &amp; Moda</p>
+                        </div>
+                        <span class="text-lg text-muted group-hover:text-accent group-hover:translate-x-1 transition-all">↗</span>
+                    </a>
+
+                    <a href="https://instagram.com/loavila.ph" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between p-5 bg-surface border border-white/10 hover:border-accent transition-colors">
+                        <div>
+                            <p class="font-helvetica font-bold text-base sm:text-lg text-paper group-hover:text-accent transition-colors">@loavila.ph</p>
+                            <p class="text-xs uppercase tracking-[0.2em] text-muted mt-1">Fotografía de Calle</p>
+                        </div>
+                        <span class="text-lg text-muted group-hover:text-accent group-hover:translate-x-1 transition-all">↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== 7. SECCIÓN [ CONTACTO ] ======================== -->
+        <section id="contacto" class="max-w-[1440px] mx-auto px-5 sm:px-8 py-12 md:py-14">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+                <div class="lg:col-span-5">
+                    <p class="text-[11px] font-mono uppercase tracking-[0.26em] text-muted mb-4">[ CONTACTO ]</p>
+                    <h2 class="font-helvetica font-bold text-2xl sm:text-4xl uppercase tracking-tight text-paper mb-4 leading-[1.05]">
+                        Hablemos de tu próximo proyecto
+                    </h2>
+                    <p class="text-sm text-muted font-light leading-relaxed max-w-md mb-6">
+                        Indica la fecha tentativa, locación y tipo de cobertura. Recibirás respuesta directa con disponibilidad y propuesta.
+                    </p>
+                    <div class="flex flex-wrap gap-2.5" id="quick-contact-bar">
+                        <button type="button" id="copy-email-btn" data-email="contacto@wickedlo.ph" class="quick-action-pill inline-flex items-center gap-2 px-4 py-2.5 bg-surface border border-white/15 text-[10px] font-mono uppercase tracking-[0.2em] text-paper hover:border-accent hover:text-accent cursor-pointer">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span id="copy-email-label">Copiar correo</span>
+                        </button>
+                        <a id="whatsapp-quick-link" href="https://wa.me/584120000000?text=Hola%20Lo%20Avila%2C%20quiero%20consultar%20disponibilidad%20para%20una%20producci%C3%B3n." target="_blank" rel="noopener noreferrer" class="quick-action-pill inline-flex items-center gap-2 px-4 py-2.5 bg-surface border border-white/15 text-[10px] font-mono uppercase tracking-[0.2em] text-paper hover:border-accent hover:text-accent">
+                            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                            <span>WhatsApp</span>
+                            <span class="editorial-link-arrow">↗</span>
+                        </a>
+                        <a href="https://instagram.com/wickedlo.ph" target="_blank" rel="noopener noreferrer" class="quick-action-pill inline-flex items-center gap-2 px-4 py-2.5 bg-surface border border-white/15 text-[10px] font-mono uppercase tracking-[0.2em] text-paper hover:border-accent hover:text-accent">
+                            <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                            <span>Instagram</span>
+                            <span class="editorial-link-arrow">↗</span>
+                        </a>
+                    </div>
+                    <p class="text-[10px] font-mono text-white/35 mt-3">
+                        Tip: ajusta el correo y número de WhatsApp en el código antes de publicar.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <form id="contact-form" class="bg-surface border border-white/10 p-6 sm:p-8 space-y-5" novalidate>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="contact-name" class="block text-[10px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Nombre *</label>
+                                <input id="contact-name" type="text" required placeholder="Tu nombre o marca" class="w-full px-4 py-3 bg-charcoal border border-white/15 text-paper text-sm placeholder:text-white/25 focus:outline-none focus:border-accent transition-colors">
+                            </div>
+                            <div>
+                                <label for="contact-email" class="block text-[10px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Email *</label>
+                                <input id="contact-email" type="email" required placeholder="tu@correo.com" class="w-full px-4 py-3 bg-charcoal border border-white/15 text-paper text-sm placeholder:text-white/25 focus:outline-none focus:border-accent transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="contact-type" class="block text-[10px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Tipo de sesión / evento *</label>
+                            <select id="contact-type" required class="w-full px-4 py-3 bg-charcoal border border-white/15 text-paper text-sm focus:outline-none focus:border-accent transition-colors">
+                                <option value="Moda & Editorial">Moda &amp; Editorial</option>
+                                <option value="Backstage & Reels">Backstage &amp; Reels</option>
+                                <option value="Eventos & Pasarela">Eventos &amp; Pasarela</option>
+                                <option value="Otro proyecto">Otro proyecto</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="contact-message" class="block text-[10px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Mensaje *</label>
+                            <textarea id="contact-message" rows="4" required placeholder="Cuéntame detalles de la fecha, locación o referencias..." class="w-full px-4 py-3 bg-charcoal border border-white/15 text-paper text-sm placeholder:text-white/25 focus:outline-none focus:border-accent transition-colors resize-none"></textarea>
+                        </div>
+
+                        <div id="contact-error" class="hidden text-xs text-red-400 border border-red-500/30 bg-red-950/30 px-4 py-3">
+                            Por favor completa todos los campos obligatorios con un correo válido.
+                        </div>
+
+                        <div id="contact-success" class="hidden text-xs sm:text-sm text-accent border border-accent/40 bg-accent/10 px-4 py-3.5 flex items-center gap-3">
+                            <i data-lucide="check-circle" class="w-4 h-4 flex-shrink-0"></i>
+                            <span>¡Mensaje recibido! Lo Avila se pondrá en contacto contigo muy pronto.</span>
+                        </div>
+
+                        <button type="submit" class="inline-flex items-center justify-center gap-3 px-7 py-3.5 bg-paper text-ink text-[11px] uppercase tracking-[0.22em] font-semibold hover:bg-accent hover:text-ink transition-colors cursor-pointer">
+                            <span>Enviar solicitud</span>
+                            <span>→</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== 8. FOOTER ======================== -->
+        <footer class="border-t border-white/10">
+            <div class="max-w-[1440px] mx-auto px-5 sm:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.2em] text-muted">
+                <p>© 2026 WICKED LO PH — Lo Avila</p>
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <a href="https://instagram.com/wickedlo.ph" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">@wickedlo.ph</a>
+                    <span class="text-white/25">•</span>
+                    <a href="https://instagram.com/loavila.ph" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">@loavila.ph</a>
+                    <span class="text-white/25">•</span>
+                    <span>Maracaibo, VE</span>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ======================== 9. VISOR LIGHTBOX DE FOTOS ======================== -->
+    <div id="lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-ink/95 backdrop-blur-md p-4 sm:p-8 opacity-0" role="dialog" aria-modal="true" aria-label="Visor de fotografía">
+        <button id="lightbox-close" type="button" aria-label="Cerrar visor" class="absolute top-4 right-4 sm:top-8 sm:right-8 p-3 border border-white/20 text-paper hover:border-accent hover:text-accent transition-colors z-10 cursor-pointer">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <button id="lightbox-prev" type="button" aria-label="Foto anterior" class="absolute left-3 sm:left-8 top-1/2 -translate-y-1/2 p-3 border border-white/20 bg-ink/70 text-paper hover:border-accent hover:text-accent transition-colors z-10 cursor-pointer">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+
+        <div class="max-w-5xl max-h-[90vh] flex flex-col items-center justify-center text-center">
+            <img id="lightbox-img" src="" alt="" class="max-h-[65vh] w-auto max-w-full object-contain border border-white/10">
+            <div class="mt-5 max-w-xl px-4">
+                <p id="lightbox-meta" class="text-[11px] font-mono uppercase tracking-[0.24em] text-accent mb-1"></p>
+                <h3 id="lightbox-title" class="font-helvetica font-bold text-xl sm:text-2xl uppercase text-paper"></h3>
+                <p id="lightbox-desc" class="text-xs sm:text-sm text-muted font-light mt-2 leading-relaxed"></p>
+                <div class="mt-4 flex items-center justify-center gap-4">
+                    <span id="lightbox-counter" class="text-[11px] font-mono text-paper/50"></span>
+                    <button id="lightbox-download-btn" type="button" class="hidden inline-flex items-center gap-2 px-4 py-2 bg-paper text-ink text-[10px] font-mono uppercase tracking-[0.2em] font-semibold hover:bg-accent transition-colors cursor-pointer">
+                        <span>DESCARGAR ↓</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <button id="lightbox-next" type="button" aria-label="Siguiente foto" class="absolute right-3 sm:right-8 top-1/2 -translate-y-1/2 p-3 border border-white/20 bg-ink/70 text-paper hover:border-accent hover:text-accent transition-colors z-10 cursor-pointer">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+    </div>
+
+    <!-- ======================== 10. MODAL CANDADO / PIN (ESTILO PIXIESET) ======================== -->
+    <div id="pin-modal" class="fixed inset-0 z-[120] hidden items-center justify-center bg-ink/95 backdrop-blur-md p-4" role="dialog" aria-modal="true" aria-label="Desbloquear galería privada">
+        <div class="w-full max-w-md bg-charcoal border border-white/15 p-6 sm:p-8 shadow-2xl">
+            <div class="flex items-start justify-between gap-4 mb-5">
+                <div>
+                    <p class="text-[10px] font-mono uppercase tracking-[0.24em] text-accent flex items-center gap-2">
+                        <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                        <span>GALERÍA PRIVADA</span>
+                    </p>
+                    <h3 id="pin-modal-title" class="font-helvetica font-bold text-xl uppercase text-paper mt-2">Acceso protegido</h3>
+                </div>
+                <button type="button" onclick="closePinModal()" aria-label="Cerrar" class="p-2 border border-white/15 text-muted hover:border-accent hover:text-accent transition-colors cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <p class="text-xs sm:text-sm text-muted font-light leading-relaxed mb-4">
+                Ingresa el PIN de acceso para visualizar y descargar las fotografías de este evento.
+                <span class="block mt-1.5 text-[11px] font-mono text-accent/90">(PIN de prueba para demo: 2026)</span>
+            </p>
+            <form id="pin-form" class="space-y-4">
+                <input id="pin-input" type="password" autocomplete="off" placeholder="Ingresa el PIN" class="w-full px-4 py-3 bg-ink border border-white/20 text-paper text-sm tracking-widest placeholder:tracking-normal placeholder:text-white/25 focus:outline-none focus:border-accent transition-colors">
+                <p id="pin-error" class="hidden text-xs text-red-400 border border-red-500/30 bg-red-950/30 px-3 py-2">
+                    PIN incorrecto. Verifica e intenta nuevamente.
+                </p>
+                <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-accent text-ink text-[11px] uppercase tracking-[0.22em] font-semibold hover:bg-paper transition-colors cursor-pointer">
+                    <i data-lucide="unlock" class="w-3.5 h-3.5"></i>
+                    <span>Desbloquear galería</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================== 11. VISOR VERTICAL PARA REELS (9:16) ======================== -->
+    <div id="video-lightbox" class="fixed inset-0 z-[105] hidden items-center justify-center bg-ink/95 backdrop-blur-md p-4 sm:p-8 opacity-0" role="dialog" aria-modal="true" aria-label="Reproductor de Reel vertical">
+        <button id="video-lightbox-close" type="button" aria-label="Cerrar reproductor" class="absolute top-4 right-4 sm:top-8 sm:right-8 p-3 border border-white/20 text-paper hover:border-accent hover:text-accent transition-colors z-10 cursor-pointer">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <div class="flex flex-col items-center justify-center max-w-sm w-full">
+            <div class="relative w-full aspect-[9/16] max-h-[75vh] bg-black border border-white/15 overflow-hidden">
+                <video id="video-lightbox-player" class="w-full h-full object-cover" controls loop playsinline muted preload="metadata">
+                    <source id="video-lightbox-src" src="" type="video/mp4">
+                </video>
+            </div>
+            <div class="mt-4 text-center px-2">
+                <p id="video-lightbox-category" class="text-[10px] font-mono uppercase tracking-[0.24em] text-accent"></p>
+                <h3 id="video-lightbox-title" class="font-helvetica font-bold text-lg uppercase text-paper mt-1"></h3>
+                <p id="video-lightbox-caption" class="text-xs text-muted font-light mt-1"></p>
+                <p id="video-lightbox-path" class="text-[10px] font-mono text-white/40 mt-1"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== 12. MODAL GESTIONAR / SUBIR FOTOS ======================== -->
+    <div id="upload-modal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-ink/90 backdrop-blur-md p-4 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-label="Gestionar galería">
+        <div class="relative w-full max-w-4xl bg-surface border border-white/15 my-auto overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-6 sm:px-8 py-5 border-b border-white/10 bg-ink">
+                <div>
+                    <p class="text-[10px] font-mono uppercase tracking-[0.24em] text-accent">[ MODO EDITOR ]</p>
+                    <h3 class="font-helvetica font-bold text-lg sm:text-xl uppercase text-paper mt-1">Subir &amp; Gestionar Fotos</h3>
+                </div>
+                <button type="button" onclick="closeUploadModal()" aria-label="Cerrar panel" class="p-2 border border-white/15 text-paper hover:border-accent hover:text-accent transition-colors cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 sm:p-8 max-h-[80vh] overflow-y-auto space-y-8">
+                <form id="upload-form" class="space-y-5">
+                    <input type="hidden" id="edit-photo-id" value="">
+
+                    <!-- Drag & Drop / FileReader -->
+                    <div id="dropzone" class="border-2 border-dashed border-white/20 bg-ink/50 p-6 text-center cursor-pointer transition-all hover:border-accent/60">
+                        <input type="file" id="photo-file-input" accept="image/*" class="hidden">
+                        <div id="dropzone-placeholder" class="flex flex-col items-center gap-2 py-2">
+                            <i data-lucide="image-plus" class="w-7 h-7 text-accent"></i>
+                            <p class="text-sm text-paper font-medium">Arrastra una imagen aquí o haz clic para seleccionarla</p>
+                            <p class="text-xs text-muted">Se previsualiza al instante en tu navegador (JPG, PNG, WebP)</p>
+                        </div>
+                        <div id="preview-wrapper" class="hidden flex-col items-center gap-3">
+                            <img id="upload-preview" src="" alt="Vista previa" class="max-h-40 w-auto object-cover border border-white/15">
+                            <button type="button" id="clear-preview-btn" class="text-xs text-muted hover:text-red-400 underline cursor-pointer">
+                                Quitar imagen
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="photo-url-input" class="block text-[10px] font-mono uppercase tracking-[0.22em] text-muted mb-2">O pega una URL de imagen externa</label>
+                        <input id="photo-url-input" type="url" placeholder="https://ejemplo.com/foto.jpg" class="w-full px-4 py-3 bg-ink border border-white/15 text-paper text-sm placeholder:text-white/25 focus:outline-none focus:border-accent transition-colors">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="photo-title-input" class="block text-[10px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Título *</label>
+                            <input id="photo-title-input" type="text" required placeholder="Ej: Editorial Nocturno II" class="w-full px-4 py-3 bg-ink border border-white/15 text-paper text-sm placeholder:text-white/25 focus:outline-none focus:border-accent transition-colors">
+                        </div>
+                        <div>
+                            <label for="photo-category-input" class="block text-[10px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Categoría *</label>
+                            <select id="photo-category-input" required class="w-full px-4 py-3 bg-ink border border-white/15 text-paper text-sm focus:outline-none focus:border-accent transition-colors">
+                                <option value="Moda">Moda</option>
+                                <option value="Backstage">Backstage</option>
+                                <option value="Eventos">Eventos</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="photo-desc-input" class="block text-[10px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Leyenda / Descripción *</label>
+                        <textarea id="photo-desc-input" rows="2" required placeholder="Contexto breve sobre iluminación, locación o evento..." class="w-full px-4 py-3 bg-ink border border-white/15 text-paper text-sm placeholder:text-white/25 focus:outline-none focus:border-accent transition-colors resize-none"></textarea>
+                    </div>
+
+                    <!-- Controles Pixieset -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-ink/70 border border-white/10">
+                        <label class="flex items-start gap-3 cursor-pointer">
+                            <input id="photo-allow-download" type="checkbox" class="mt-0.5 accent-[#FFE500] w-4 h-4 cursor-pointer">
+                            <div>
+                                <span class="block text-xs font-medium text-paper">Permitir descarga (Pixieset)</span>
+                                <span class="block text-[11px] text-muted">Muestra botón DESCARGAR ↓ en la foto y visor.</span>
+                            </div>
+                        </label>
+                        <div class="space-y-2">
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input id="photo-locked-input" type="checkbox" class="mt-0.5 accent-[#FFE500] w-4 h-4 cursor-pointer">
+                                <div>
+                                    <span class="block text-xs font-medium text-paper">Proteger con candado (PIN)</span>
+                                    <span class="block text-[11px] text-muted">Requiere contraseña para ver y descargar.</span>
+                                </div>
+                            </label>
+                            <input id="photo-password-input" type="text" placeholder="Ej: 2026" class="hidden w-full px-3 py-2 bg-surface border border-white/15 text-paper text-xs font-mono placeholder:text-white/25 focus:outline-none focus:border-accent">
+                        </div>
+                    </div>
+
+                    <div id="upload-feedback" class="hidden text-xs px-4 py-3 border"></div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button type="submit" class="px-6 py-3 bg-accent text-ink text-[11px] uppercase tracking-[0.2em] font-semibold hover:bg-paper transition-colors cursor-pointer">
+                            <span id="save-photo-label">Publicar en galería</span>
+                        </button>
+                        <button type="button" id="cancel-edit-btn" class="hidden px-5 py-3 border border-white/20 text-paper text-[11px] uppercase tracking-[0.2em] hover:border-white/50 cursor-pointer">
+                            Cancelar edición
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Listado y exportación JSON -->
+                <div class="border-t border-white/10 pt-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                        <div>
+                            <h4 class="font-helvetica font-bold text-sm uppercase tracking-[0.15em] text-paper">Elementos en galería (<span id="manage-count">0</span>)</h4>
+                            <p class="text-xs text-muted">Guardado en localStorage. También puedes usar <span class="font-mono text-paper/75">assets/galeria/galeria.json</span> o carpetas <span class="font-mono text-paper/75">moda/</span>, <span class="font-mono text-paper/75">backstage/</span>, <span class="font-mono text-paper/75">eventos/</span>.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="copyGalleryJSON()" class="px-3.5 py-2 border border-white/20 text-[10px] uppercase tracking-[0.18em] text-paper hover:border-accent hover:text-accent transition-colors cursor-pointer">
+                                Copiar JSON
+                            </button>
+                            <button type="button" onclick="exportGalleryJSON()" class="px-3.5 py-2 border border-white/20 text-[10px] uppercase tracking-[0.18em] text-paper hover:border-accent hover:text-accent transition-colors cursor-pointer">
+                                Descargar JSON
+                            </button>
+                            <button type="button" onclick="resetGalleryToDefault()" class="px-3.5 py-2 border border-red-500/30 text-[10px] uppercase tracking-[0.18em] text-red-400 hover:bg-red-950/30 transition-colors cursor-pointer">
+                                Restaurar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="manage-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Generado por JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== JAVASCRIPT AUTOCONTENIDO ======================== -->
+    <script>
+        if (window.lucide) lucide.createIcons();
+
+        const STORAGE_KEY = 'wickedlo_portfolio_v2';
+
+        // Metadatos dinámicos por filtro de álbum
+        const albumMeta = {
+            all: {
+                kicker: '[ GALERÍA ]',
+                title: 'Archivo Visual',
+                subtitle: 'Selección curada de editoriales de moda, momentos detrás de cámaras y cobertura de eventos.'
+            },
+            Moda: {
+                kicker: '[ GALERÍA · MODA ]',
+                title: 'Moda Editorial',
+                subtitle: 'Series de estudio y exteriores concebidas con dirección de arte limpia y alto contraste.'
+            },
+            Backstage: {
+                kicker: '[ GALERÍA · BACKSTAGE ]',
+                title: 'Detrás de Cámaras',
+                subtitle: 'El pulso real antes de salir a escena: estilismo, maquillaje y retratos espontáneos.'
+            },
+            Eventos: {
+                kicker: '[ GALERÍA · EVENTOS ]',
+                title: 'Eventos & Pasarela',
+                subtitle: 'Cobertura de desfiles, lanzamientos y noches culturales. Incluye galerías privadas con PIN.'
+            }
+        };
+
+        // Datos iniciales de la galería (respaldo si no hay archivos en assets/galeria/)
+        const defaultPortfolioData = [
+            {
+                id: 1,
+                title: 'Silueta en Estudio I',
+                category: 'Moda',
+                description: 'Editorial minimalista con luz direccional y alto contraste en estudio.',
+                url: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1000&q=85',
+                localPath: 'assets/galeria/moda/01.jpg',
+                locked: false,
+                password: '',
+                allowDownload: false
+            },
+            {
+                id: 2,
+                title: 'Preparación Tras Bastidores',
+                category: 'Backstage',
+                description: 'Maquillaje, estilismo y concentración minutos antes de abrir pasarela.',
+                url: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1000&q=85',
+                localPath: 'assets/galeria/backstage/01.jpg',
+                locked: false,
+                password: '',
+                allowDownload: false
+            },
+            {
+                id: 3,
+                title: 'Pasarela Nocturna',
+                category: 'Eventos',
+                description: 'Galería privada del desfile. Desbloquea con PIN para ver y descargar en alta resolución.',
+                url: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=85',
+                localPath: 'assets/galeria/eventos/01.jpg',
+                locked: true,
+                password: '2026',
+                allowDownload: true
+            },
+            {
+                id: 4,
+                title: 'Editorial Monocromático',
+                category: 'Moda',
+                description: 'Serie en escala de grises enfocada en estructura, postura y actitud.',
+                url: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=85',
+                localPath: 'assets/galeria/moda/02.jpg',
+                locked: false,
+                password: '',
+                allowDownload: true
+            },
+            {
+                id: 5,
+                title: 'Línea de Salida',
+                category: 'Backstage',
+                description: 'Retrato documental en el momento exacto antes de entrar a escena.',
+                url: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1000&q=85',
+                localPath: 'assets/galeria/backstage/02.jpg',
+                locked: false,
+                password: '',
+                allowDownload: false
+            },
+            {
+                id: 6,
+                title: 'Lanzamiento & Afterparty',
+                category: 'Eventos',
+                description: 'Energía y movimiento durante presentación de colección en Maracaibo.',
+                url: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=85',
+                localPath: 'assets/galeria/eventos/02.jpg',
+                locked: false,
+                password: '',
+                allowDownload: true
+            }
+        ];
+
+        // Datos de Reels verticales (9:16) — Carpeta dedicada assets/reels/ (01 a 08)
+        const reelsData = [
+            { title: 'Reel 01', category: 'Clips Verticales', caption: 'Secuencia vertical 9:16.', poster: 'assets/reels/01.jpg', localPath: 'assets/reels/01.mp4', src: 'assets/reels/01.mp4' },
+            { title: 'Reel 02', category: 'Clips Verticales', caption: 'Secuencia vertical 9:16.', poster: 'assets/reels/02.jpg', localPath: 'assets/reels/02.mp4', src: 'assets/reels/02.mp4' },
+            { title: 'Reel 03', category: 'Clips Verticales', caption: 'Secuencia vertical 9:16.', poster: 'assets/reels/03.jpg', localPath: 'assets/reels/03.mp4', src: 'assets/reels/03.mp4' },
+            { title: 'Reel 04', category: 'Clips Verticales', caption: 'Secuencia vertical 9:16.', poster: 'assets/reels/04.jpg', localPath: 'assets/reels/04.mp4', src: 'assets/reels/04.mp4' },
+            { title: 'Reel 05', category: 'Clips Verticales', caption: 'Secuencia vertical 9:16.', poster: 'assets/reels/05.jpg', localPath: 'assets/reels/05.mp4', src: 'assets/reels/05.mp4' },
+            { title: 'Reel 06', category: 'Clips Verticales', caption: 'Secuencia vertical 9:16.', poster: 'assets/reels/06.jpg', localPath: 'assets/reels/06.mp4', src: 'assets/reels/06.mp4' },
+            { title: 'Reel 07', category: 'Clips Verticales', caption: 'Secuencia vertical 9:16.', poster: 'assets/reels/07.jpg', localPath: 'assets/reels/07.mp4', src: 'assets/reels/07.mp4' },
+            { title: 'Reel 08', category: 'Clips Verticales', caption: 'Secuencia vertical 9:16.', poster: 'assets/reels/08.jpg', localPath: 'assets/reels/08.mp4', src: 'assets/reels/08.mp4' }
+        ];
+
+        // Datos de talleres / formaciones
+        const workshopsData = [
+            {
+                id: 'taller-luz',
+                format: 'PRESENCIAL · 1 DÍA',
+                level: 'Nivel Intermedio',
+                title: 'Dirección de Arte & Luz Editorial',
+                description: 'Esquemas de luz dura y suave, contraste en blanco y negro y dirección de talento para campañas de moda.',
+                duration: '6 horas · Práctica en set',
+                interestValue: 'Taller: Dirección de Arte & Luz Editorial'
+            },
+            {
+                id: 'taller-retrato',
+                format: 'ESTUDIO · INTENSIVO',
+                level: 'Todos los niveles',
+                title: 'Retrato y Poses en Estudio',
+                description: 'Construcción de postura, encuadre 4:5 y selección de ópticas para lookbooks con identidad de revista.',
+                duration: '5 horas · Portafolio guiado',
+                interestValue: 'Taller: Retrato y Poses en Estudio'
+            },
+            {
+                id: 'taller-backstage',
+                format: 'CAMPO · COBERTURA',
+                level: 'Intermedio / Avanzado',
+                title: 'Backstage & Narrativa Visual',
+                description: 'Lectura rápida de escenas, captura documental sin estorbar y armado de secuencias fijas + Reels 9:16.',
+                duration: '4 horas · Simulación de desfile',
+                interestValue: 'Taller: Backstage & Narrativa Visual'
+            }
+        ];
+
+        const workshopsGrid = document.getElementById('workshops-grid');
+        function renderWorkshops() {
+            if (!workshopsGrid) return;
+            workshopsGrid.innerHTML = '';
+
+            workshopsData.forEach((workshop, idx) => {
+                const card = document.createElement('article');
+                card.className = 'p-6 bg-surface/80 border border-white/10 hover:border-accent/60 transition-colors flex flex-col justify-between gap-6';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-[0.2em] text-accent mb-3">
+                            <span>NO. ${String(idx + 1).padStart(2, '0')} · ${workshop.format}</span>
+                            <span class="text-muted">${workshop.level}</span>
+                        </div>
+                        <h3 class="font-helvetica font-bold text-lg uppercase text-paper leading-snug mb-2.5">
+                            ${workshop.title}
+                        </h3>
+                        <p class="text-sm text-muted font-light leading-relaxed">
+                            ${workshop.description}
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                        <span class="text-[11px] font-mono text-paper/65">${workshop.duration}</span>
+                        <button type="button" data-workshop="${workshop.interestValue}" class="workshop-enroll-btn inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.2em] text-accent hover:text-paper transition-colors cursor-pointer whitespace-nowrap">
+                            <span>INSCRIBIRSE</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                `;
+
+                card.querySelector('.workshop-enroll-btn').addEventListener('click', () => {
+                    const typeSelect = document.getElementById('contact-type');
+                    const messageInput = document.getElementById('contact-message');
+                    if (typeSelect) {
+                        const optionValue = 'Taller / Formación';
+                        let opt = Array.from(typeSelect.options).find(o => o.value === optionValue);
+                        if (!opt) {
+                            opt = document.createElement('option');
+                            opt.value = optionValue;
+                            opt.textContent = optionValue;
+                            typeSelect.appendChild(opt);
+                        }
+                        typeSelect.value = optionValue;
+                    }
+                    if (messageInput && !messageInput.value.trim()) {
+                        messageInput.value = `Hola Lo Avila, quiero inscribirme o recibir información del ${workshop.interestValue}.`;
+                    }
+                    const contactSection = document.getElementById('contacto');
+                    if (contactSection) {
+                        contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                    if (messageInput) {
+                        setTimeout(() => messageInput.focus(), 450);
+                    }
+                });
+
+                workshopsGrid.appendChild(card);
+            });
+        }
+
+        function loadPortfolioData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {
+                console.warn('No se pudo leer localStorage:', e);
+            }
+            return [...defaultPortfolioData];
+        }
+
+        function savePortfolioData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioData));
+            } catch (e) {
+                console.warn('No se pudo guardar en localStorage:', e);
+            }
+        }
+
+        let portfolioData = loadPortfolioData();
+        let activeFilter = 'all';
+        let visibleItems = [...portfolioData];
+        let currentLightboxIndex = 0;
+        const unlockedIds = new Set();
+        let pendingUnlockIndex = null;
+        let currentUploadedDataUrl = '';
+
+        // ======================== DESCARGA DE FOTO ========================
+        async function downloadPhoto(item) {
+            if (!item || !item.url) return;
+            const safeName = (item.title || 'wickedlo-foto').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'wickedlo-foto';
+            const filename = `${safeName}.jpg`;
+            try {
+                if (item.url.startsWith('data:')) {
+                    const a = document.createElement('a');
+                    a.href = item.url;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    return;
+                }
+                const res = await fetch(item.url);
+                const blob = await res.blob();
+                const blobUrl = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = blobUrl;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(blobUrl);
+            } catch (err) {
+                const a = document.createElement('a');
+                a.href = item.url;
+                a.target = '_blank';
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            }
+        }
+
+        // ======================== RENDER GALERÍA ========================
+        const grid = document.getElementById('portfolio-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const albumKicker = document.getElementById('album-kicker');
+        const albumTitle = document.getElementById('album-title');
+        const albumSubtitle = document.getElementById('album-subtitle');
+
+        function renderPortfolio(filter = activeFilter) {
+            activeFilter = filter;
+            const meta = albumMeta[filter] || albumMeta.all;
+            albumKicker.textContent = meta.kicker;
+            albumTitle.textContent = meta.title;
+            albumSubtitle.textContent = meta.subtitle;
+
+            visibleItems = filter === 'all'
+                ? [...portfolioData]
+                : portfolioData.filter(item => item.category === filter);
+
+            grid.innerHTML = '';
+
+            if (visibleItems.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-14 text-center border border-white/10 bg-surface">
+                        <p class="text-sm text-muted mb-4">Aún no hay fotografías en esta categoría.</p>
+                        <button type="button" onclick="openUploadModal()" class="px-5 py-2.5 bg-accent text-ink text-xs font-semibold uppercase tracking-[0.2em] cursor-pointer">
+                            + Subir foto
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            visibleItems.forEach((item, index) => {
+                const isLocked = Boolean(item.locked && item.password && !unlockedIds.has(String(item.id)));
+                const card = document.createElement('article');
+                card.className = 'gallery-card group flex flex-col';
+                card.innerHTML = `
+                    <button type="button" class="card-open-btn relative w-full aspect-[4/5] overflow-hidden bg-surface border border-white/10 text-left focus:outline-none focus:ring-2 focus:ring-accent cursor-pointer" aria-label="Abrir ${item.title}">
+                        <img
+                            src="${item.url}"
+                            data-local-path="${item.localPath || ''}"
+                            alt="${item.title}"
+                            loading="lazy"
+                            class="w-full h-full object-cover grayscale contrast-110 ${isLocked ? 'blur-md scale-105 opacity-70' : 'group-hover:grayscale-0'}"
+                            onerror="this.src='https://placehold.co/800x1000/1C1C1C/9A9A95?text=${encodeURIComponent(item.category)}'"
+                        >
+                        ${isLocked ? `
+                        <div class="absolute inset-0 bg-ink/55 backdrop-blur-sm flex flex-col items-center justify-center p-4 text-center">
+                            <span class="p-3 border border-accent/60 bg-ink/80 text-accent mb-3">
+                                <i data-lucide="lock" class="w-5 h-5"></i>
+                            </span>
+                            <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-paper">
+                                GALERÍA PRIVADA — DESBLOQUEAR
+                            </span>
+                        </div>
+                        ` : `
+                        <div class="absolute inset-0 bg-ink/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="px-4 py-2 bg-ink/85 border border-white/25 text-[10px] font-mono uppercase tracking-[0.22em] text-paper">
+                                Ver foto →
+                            </span>
+                        </div>
+                        `}
+                    </button>
+                    <div class="pt-4 pb-5 border-b border-white/10 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-accent">
+                                NO. ${String(index + 1).padStart(2, '0')} · ${item.category}
+                            </span>
+                            ${(!isLocked && item.allowDownload) ? `
+                            <button type="button" class="card-download-btn text-[10px] font-mono uppercase tracking-[0.18em] text-paper/75 hover:text-accent transition-colors cursor-pointer">
+                                DESCARGAR ↓
+                            </button>
+                            ` : ''}
+                        </div>
+                        <h3 class="font-helvetica font-bold text-base uppercase text-paper group-hover:text-accent transition-colors leading-snug">
+                            ${item.title}
+                        </h3>
+                        <p class="text-xs sm:text-sm text-muted font-light mt-1.5 leading-relaxed">
+                            ${item.description || ''}
+                        </p>
+                    </div>
+                `;
+                card.querySelector('.card-open-btn').addEventListener('click', () => {
+                    if (isLocked) {
+                        openPinModal(index, item);
+                    } else {
+                        openLightbox(index);
+                    }
+                });
+                const dlBtn = card.querySelector('.card-download-btn');
+                if (dlBtn) {
+                    dlBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        downloadPhoto(item);
+                    });
+                }
+                grid.appendChild(card);
+            });
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderPortfolio(btn.dataset.filter);
+            });
+        });
+
+        // ======================== RENDER REELS 9:16 (AUTO-DETECCIÓN assets/reels/ 01-08) ========================
+        const reelsGrid = document.getElementById('reels-grid');
+
+        function checkMediaExists(reel) {
+            return new Promise((resolve) => {
+                const video = document.createElement('video');
+                video.preload = 'metadata';
+                video.muted = true;
+                let done = false;
+                const finish = (exists) => {
+                    if (done) return;
+                    done = true;
+                    resolve(exists ? reel : null);
+                };
+                video.onloadedmetadata = () => finish(true);
+                video.onerror = () => finish(false);
+                video.src = reel.localPath;
+                setTimeout(() => finish(false), 2500);
+            });
+        }
+
+        async function renderReels() {
+            if (!reelsGrid) return;
+            const results = await Promise.all(reelsData.map(checkMediaExists));
+            const availableReels = results.filter(Boolean);
+            const reelsToRender = availableReels.length > 0 ? availableReels : reelsData.slice(0, 4);
+
+            reelsGrid.innerHTML = '';
+
+            reelsToRender.forEach((reel) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'group text-left flex flex-col cursor-pointer focus:outline-none';
+                btn.innerHTML = `
+                    <div class="relative w-full aspect-[9/16] overflow-hidden bg-surface border border-white/10 group-hover:border-accent transition-colors">
+                        <img
+                            src="${reel.poster}"
+                            data-local-path="${reel.localPath}"
+                            alt="${reel.title}"
+                            loading="lazy"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
+                            onerror="this.src='https://placehold.co/540x960/1C1C1C/FFE500?text=${encodeURIComponent(reel.title)}'"
+                        >
+                        <div class="absolute inset-0 bg-ink/30 group-hover:bg-ink/10 transition-colors flex items-center justify-center">
+                            <span class="p-3.5 bg-ink/80 border border-white/30 text-paper group-hover:bg-accent group-hover:text-ink group-hover:border-accent transition-colors">
+                                <i data-lucide="play" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                        <span class="absolute bottom-2.5 left-2.5 px-2 py-1 bg-ink/80 text-[9px] font-mono uppercase tracking-[0.18em] text-paper/80 opacity-0 group-hover:opacity-100 transition-opacity">
+                            Reproducir ↗
+                        </span>
+                    </div>
+                    <div class="pt-3">
+                        <p class="text-[10px] font-mono uppercase tracking-[0.2em] text-accent">${reel.category}</p>
+                        <h3 class="font-helvetica font-bold text-xs sm:text-sm uppercase text-paper mt-1 group-hover:text-accent transition-colors">${reel.title}</h3>
+                        <p class="text-[11px] text-muted font-light mt-0.5 leading-snug">${reel.caption}</p>
+                    </div>
+                `;
+                btn.addEventListener('click', () => openVideoLightbox(reel));
+                reelsGrid.appendChild(btn);
+            });
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // ======================== LIGHTBOX DE FOTOS ========================
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxMeta = document.getElementById('lightbox-meta');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxDesc = document.getElementById('lightbox-desc');
+        const lightboxCounter = document.getElementById('lightbox-counter');
+        const lightboxDownloadBtn = document.getElementById('lightbox-download-btn');
+
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            updateLightbox();
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            requestAnimationFrame(() => lightbox.classList.remove('opacity-0'));
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('opacity-0');
+            setTimeout(() => {
+                lightbox.classList.add('hidden');
+                lightbox.classList.remove('flex');
+                document.body.style.overflow = '';
+            }, 200);
+        }
+
+        function updateLightbox() {
+            const item = visibleItems[currentLightboxIndex];
+            if (!item) return;
+            lightboxImg.style.opacity = '0';
+            setTimeout(() => {
+                lightboxImg.src = item.url;
+                lightboxImg.alt = item.title;
+                lightboxMeta.textContent = item.category;
+                lightboxTitle.textContent = item.title;
+                lightboxDesc.textContent = item.description || '';
+                lightboxCounter.textContent = `${currentLightboxIndex + 1} / ${visibleItems.length}`;
+                if (item.allowDownload) {
+                    lightboxDownloadBtn.classList.remove('hidden');
+                    lightboxDownloadBtn.onclick = () => downloadPhoto(item);
+                } else {
+                    lightboxDownloadBtn.classList.add('hidden');
+                    lightboxDownloadBtn.onclick = null;
+                }
+                lightboxImg.style.opacity = '1';
+            }, 80);
+        }
+
+        document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+        document.getElementById('lightbox-prev').addEventListener('click', () => {
+            currentLightboxIndex = (currentLightboxIndex - 1 + visibleItems.length) % visibleItems.length;
+            updateLightbox();
+        });
+        document.getElementById('lightbox-next').addEventListener('click', () => {
+            currentLightboxIndex = (currentLightboxIndex + 1) % visibleItems.length;
+            updateLightbox();
+        });
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        // ======================== MODAL PIN / CANDADO ========================
+        const pinModal = document.getElementById('pin-modal');
+        const pinModalTitle = document.getElementById('pin-modal-title');
+        const pinForm = document.getElementById('pin-form');
+        const pinInput = document.getElementById('pin-input');
+        const pinError = document.getElementById('pin-error');
+
+        function openPinModal(index, item) {
+            pendingUnlockIndex = index;
+            pinModalTitle.textContent = item.title;
+            pinInput.value = '';
+            pinError.classList.add('hidden');
+            pinModal.classList.remove('hidden');
+            pinModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => pinInput.focus(), 80);
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closePinModal() {
+            pinModal.classList.add('hidden');
+            pinModal.classList.remove('flex');
+            pendingUnlockIndex = null;
+            document.body.style.overflow = '';
+        }
+
+        pinModal.addEventListener('click', (e) => {
+            if (e.target === pinModal) closePinModal();
+        });
+
+        pinForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (pendingUnlockIndex === null) return;
+            const item = visibleItems[pendingUnlockIndex];
+            if (!item) return;
+            if (pinInput.value.trim() === String(item.password || '').trim()) {
+                unlockedIds.add(String(item.id));
+                const idxToOpen = pendingUnlockIndex;
+                closePinModal();
+                renderPortfolio(activeFilter);
+                openLightbox(idxToOpen);
+            } else {
+                pinError.classList.remove('hidden');
+                pinInput.select();
+            }
+        });
+
+        // ======================== VIDEO LIGHTBOX (REELS) ========================
+        const videoLightbox = document.getElementById('video-lightbox');
+        const videoPlayer = document.getElementById('video-lightbox-player');
+        const videoSrc = document.getElementById('video-lightbox-src');
+        const videoCategory = document.getElementById('video-lightbox-category');
+        const videoTitle = document.getElementById('video-lightbox-title');
+        const videoCaption = document.getElementById('video-lightbox-caption');
+        const videoPath = document.getElementById('video-lightbox-path');
+
+        function openVideoLightbox(reel) {
+            videoPlayer.poster = reel.poster;
+            videoSrc.src = reel.src || reel.localPath;
+            videoPlayer.load();
+            videoCategory.textContent = reel.category;
+            videoTitle.textContent = reel.title;
+            videoCaption.textContent = reel.caption;
+            videoPath.textContent = `Ruta local: ${reel.localPath}`;
+            videoLightbox.classList.remove('hidden');
+            videoLightbox.classList.add('flex');
+            requestAnimationFrame(() => videoLightbox.classList.remove('opacity-0'));
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeVideoLightbox() {
+            videoPlayer.pause();
+            videoLightbox.classList.add('opacity-0');
+            setTimeout(() => {
+                videoLightbox.classList.add('hidden');
+                videoLightbox.classList.remove('flex');
+                document.body.style.overflow = '';
+            }, 200);
+        }
+
+        document.getElementById('video-lightbox-close').addEventListener('click', closeVideoLightbox);
+        videoLightbox.addEventListener('click', (e) => {
+            if (e.target === videoLightbox) closeVideoLightbox();
+        });
+
+        // Navegación por teclado global
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('hidden')) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') {
+                    currentLightboxIndex = (currentLightboxIndex - 1 + visibleItems.length) % visibleItems.length;
+                    updateLightbox();
+                }
+                if (e.key === 'ArrowRight') {
+                    currentLightboxIndex = (currentLightboxIndex + 1) % visibleItems.length;
+                    updateLightbox();
+                }
+            } else if (!videoLightbox.classList.contains('hidden') && e.key === 'Escape') {
+                closeVideoLightbox();
+            } else if (!pinModal.classList.contains('hidden') && e.key === 'Escape') {
+                closePinModal();
+            } else if (!uploadModal.classList.contains('hidden') && e.key === 'Escape') {
+                closeUploadModal();
+            }
+        });
+
+        // ======================== MENÚ MÓVIL ========================
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        menuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            menuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // ======================== MODAL GESTIONAR / SUBIR FOTOS ========================
+        const uploadModal = document.getElementById('upload-modal');
+        const uploadForm = document.getElementById('upload-form');
+        const editPhotoIdInput = document.getElementById('edit-photo-id');
+        const dropzone = document.getElementById('dropzone');
+        const fileInput = document.getElementById('photo-file-input');
+        const dropzonePlaceholder = document.getElementById('dropzone-placeholder');
+        const previewWrapper = document.getElementById('preview-wrapper');
+        const uploadPreview = document.getElementById('upload-preview');
+        const clearPreviewBtn = document.getElementById('clear-preview-btn');
+        const urlInput = document.getElementById('photo-url-input');
+        const titleInput = document.getElementById('photo-title-input');
+        const categoryInput = document.getElementById('photo-category-input');
+        const descInput = document.getElementById('photo-desc-input');
+        const allowDownloadInput = document.getElementById('photo-allow-download');
+        const lockedInput = document.getElementById('photo-locked-input');
+        const passwordInput = document.getElementById('photo-password-input');
+        const uploadFeedback = document.getElementById('upload-feedback');
+        const savePhotoLabel = document.getElementById('save-photo-label');
+        const cancelEditBtn = document.getElementById('cancel-edit-btn');
+        const manageCount = document.getElementById('manage-count');
+        const manageList = document.getElementById('manage-list');
+
+        function openUploadModal() {
+            renderManageList();
+            uploadModal.classList.remove('hidden');
+            uploadModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeUploadModal() {
+            uploadModal.classList.add('hidden');
+            uploadModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        uploadModal.addEventListener('click', (e) => {
+            if (e.target === uploadModal) closeUploadModal();
+        });
+
+        lockedInput.addEventListener('change', () => {
+            passwordInput.classList.toggle('hidden', !lockedInput.checked);
+            if (lockedInput.checked) passwordInput.focus();
+        });
+
+        function showUploadFeedback(msg, type = 'success') {
+            uploadFeedback.textContent = msg;
+            uploadFeedback.classList.remove('hidden', 'text-accent', 'border-accent/40', 'bg-accent/10', 'text-red-400', 'border-red-500/30', 'bg-red-950/30');
+            if (type === 'error') {
+                uploadFeedback.classList.add('text-red-400', 'border-red-500/30', 'bg-red-950/30');
+            } else {
+                uploadFeedback.classList.add('text-accent', 'border-accent/40', 'bg-accent/10');
+            }
+            setTimeout(() => uploadFeedback.classList.add('hidden'), 4000);
+        }
+
+        function setPreview(src) {
+            if (!src) {
+                previewWrapper.classList.add('hidden');
+                previewWrapper.classList.remove('flex');
+                dropzonePlaceholder.classList.remove('hidden');
+                uploadPreview.src = '';
+                return;
+            }
+            uploadPreview.src = src;
+            dropzonePlaceholder.classList.add('hidden');
+            previewWrapper.classList.remove('hidden');
+            previewWrapper.classList.add('flex');
+        }
+
+        function handleFile(file) {
+            if (!file || !file.type.startsWith('image/')) {
+                showUploadFeedback('Selecciona un archivo de imagen válido (JPG, PNG, WebP).', 'error');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                currentUploadedDataUrl = ev.target.result;
+                urlInput.value = '';
+                setPreview(currentUploadedDataUrl);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        dropzone.addEventListener('click', (e) => {
+            if (e.target === clearPreviewBtn) return;
+            fileInput.click();
+        });
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files[0]) handleFile(e.target.files[0]);
+        });
+        ['dragenter', 'dragover'].forEach(evt => {
+            dropzone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                dropzone.classList.add('dropzone-active');
+            });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+            dropzone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                dropzone.classList.remove('dropzone-active');
+            });
+        });
+        dropzone.addEventListener('drop', (e) => {
+            if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+        });
+        clearPreviewBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            currentUploadedDataUrl = '';
+            fileInput.value = '';
+            setPreview('');
+        });
+        urlInput.addEventListener('input', () => {
+            if (urlInput.value.trim()) {
+                currentUploadedDataUrl = '';
+                setPreview(urlInput.value.trim());
+            } else if (!currentUploadedDataUrl) {
+                setPreview('');
+            }
+        });
+
+        function resetUploadForm() {
+            uploadForm.reset();
+            editPhotoIdInput.value = '';
+            currentUploadedDataUrl = '';
+            fileInput.value = '';
+            setPreview('');
+            allowDownloadInput.checked = false;
+            lockedInput.checked = false;
+            passwordInput.value = '';
+            passwordInput.classList.add('hidden');
+            savePhotoLabel.textContent = 'Publicar en galería';
+            cancelEditBtn.classList.add('hidden');
+        }
+
+        cancelEditBtn.addEventListener('click', resetUploadForm);
+
+        uploadForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = titleInput.value.trim();
+            const category = categoryInput.value;
+            const description = descInput.value.trim();
+            const url = currentUploadedDataUrl || urlInput.value.trim();
+            const allowDownload = allowDownloadInput.checked;
+            const locked = lockedInput.checked;
+            const password = locked ? passwordInput.value.trim() : '';
+            const editId = editPhotoIdInput.value;
+
+            if (!url) {
+                showUploadFeedback('Selecciona una foto local o pega una URL válida.', 'error');
+                return;
+            }
+            if (!title || !description) {
+                showUploadFeedback('Completa el título y la leyenda.', 'error');
+                return;
+            }
+            if (locked && !password) {
+                showUploadFeedback('Ingresa un PIN para proteger esta galería.', 'error');
+                return;
+            }
+
+            if (editId) {
+                const idx = portfolioData.findIndex(p => String(p.id) === String(editId));
+                if (idx !== -1) {
+                    portfolioData[idx] = { ...portfolioData[idx], title, category, description, url, allowDownload, locked, password };
+                    showUploadFeedback('Foto actualizada correctamente.');
+                }
+            } else {
+                portfolioData.unshift({
+                    id: Date.now(),
+                    title,
+                    category,
+                    description,
+                    url,
+                    localPath: `assets/galeria/${category.toLowerCase()}-${Date.now()}.jpg`,
+                    allowDownload,
+                    locked,
+                    password
+                });
+                showUploadFeedback('¡Foto publicada en tu galería!');
+            }
+
+            savePortfolioData();
+            renderPortfolio(activeFilter);
+            renderManageList();
+            resetUploadForm();
+        });
+
+        function renderManageList() {
+            manageCount.textContent = portfolioData.length;
+            manageList.innerHTML = '';
+
+            portfolioData.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center gap-3 p-3 bg-ink border border-white/10';
+                row.innerHTML = `
+                    <img src="${item.url}" alt="${item.title}" class="w-12 h-14 object-cover flex-shrink-0 border border-white/10" onerror="this.src='https://placehold.co/100x120/1C1C1C/9A9A95?text=IMG'">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="text-[10px] font-mono uppercase tracking-[0.18em] text-accent">${item.category}</span>
+                            ${item.locked ? `<span class="text-[9px] font-mono text-paper/80 border border-white/20 px-1">PIN: ${item.password || ''}</span>` : ''}
+                            ${item.allowDownload ? `<span class="text-[9px] font-mono text-accent border border-accent/40 px-1">DL</span>` : ''}
+                        </div>
+                        <h5 class="text-xs sm:text-sm text-paper font-medium truncate mt-0.5">${item.title}</h5>
+                        <p class="text-[11px] text-muted truncate">${item.description || ''}</p>
+                    </div>
+                    <div class="flex items-center gap-1 flex-shrink-0">
+                        <button type="button" title="Editar" onclick="editPhoto(${item.id})" class="p-2 text-muted hover:text-accent transition-colors cursor-pointer">
+                            <i data-lucide="pencil" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" title="Eliminar" onclick="deletePhoto(${item.id})" class="p-2 text-muted hover:text-red-400 transition-colors cursor-pointer">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+                manageList.appendChild(row);
+            });
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function editPhoto(id) {
+            const item = portfolioData.find(p => String(p.id) === String(id));
+            if (!item) return;
+            editPhotoIdInput.value = item.id;
+            titleInput.value = item.title;
+            categoryInput.value = item.category;
+            descInput.value = item.description || '';
+            allowDownloadInput.checked = Boolean(item.allowDownload);
+            lockedInput.checked = Boolean(item.locked);
+            passwordInput.value = item.password || '';
+            passwordInput.classList.toggle('hidden', !lockedInput.checked);
+            if (item.url && item.url.startsWith('data:')) {
+                currentUploadedDataUrl = item.url;
+                urlInput.value = '';
+            } else {
+                currentUploadedDataUrl = '';
+                urlInput.value = item.url || '';
+            }
+            setPreview(item.url);
+            savePhotoLabel.textContent = 'Guardar cambios';
+            cancelEditBtn.classList.remove('hidden');
+            uploadForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function deletePhoto(id) {
+            portfolioData = portfolioData.filter(p => String(p.id) !== String(id));
+            savePortfolioData();
+            renderPortfolio(activeFilter);
+            renderManageList();
+            showUploadFeedback('Foto eliminada.');
+        }
+
+        function copyGalleryJSON() {
+            const json = JSON.stringify(portfolioData, null, 2);
+            const ta = document.createElement('textarea');
+            ta.value = json;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showUploadFeedback('¡JSON copiado al portapapeles!');
+        }
+
+        function exportGalleryJSON() {
+            const json = JSON.stringify(portfolioData, null, 2);
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'wickedlo-galeria.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showUploadFeedback('Archivo wickedlo-galeria.json descargado.');
+        }
+
+        function resetGalleryToDefault() {
+            portfolioData = [...defaultPortfolioData];
+            unlockedIds.clear();
+            localStorage.removeItem(STORAGE_KEY);
+            initPortfolioGallery();
+            renderManageList();
+            showUploadFeedback('Galería restaurada y sincronizada con tus archivos locales.');
+        }
+
+        // ======================== FORMULARIO DE CONTACTO ========================
+        const contactForm = document.getElementById('contact-form');
+        const contactError = document.getElementById('contact-error');
+        const contactSuccess = document.getElementById('contact-success');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value.trim();
+            const email = document.getElementById('contact-email').value.trim();
+            const message = document.getElementById('contact-message').value.trim();
+
+            if (!name || !email || !email.includes('@') || !message) {
+                contactError.classList.remove('hidden');
+                contactSuccess.classList.add('hidden');
+                return;
+            }
+
+            contactError.classList.add('hidden');
+            contactSuccess.classList.remove('hidden');
+            contactForm.reset();
+        });
+
+        // ======================== ACCIONES RÁPIDAS CONTACTO ========================
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        const copyEmailLabel = document.getElementById('copy-email-label');
+        if (copyEmailBtn && copyEmailLabel) {
+            copyEmailBtn.addEventListener('click', async () => {
+                const email = copyEmailBtn.dataset.email || 'contacto@wickedlo.ph';
+                try {
+                    await navigator.clipboard.writeText(email);
+                } catch (_) {
+                    const ta = document.createElement('textarea');
+                    ta.value = email;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                }
+                const prev = copyEmailLabel.textContent;
+                copyEmailLabel.textContent = 'Copiado ✓';
+                copyEmailBtn.classList.add('border-accent', 'text-accent');
+                setTimeout(() => {
+                    copyEmailLabel.textContent = prev;
+                    copyEmailBtn.classList.remove('border-accent', 'text-accent');
+                }, 1800);
+            });
+        }
+
+        // ======================== AUTODETECCIÓN GALERÍA (assets/galeria/ + galeria.json) ========================
+        const GALLERY_FOLDERS = [
+            { folder: 'moda', category: 'Moda' },
+            { folder: 'backstage', category: 'Backstage' },
+            { folder: 'eventos', category: 'Eventos' }
+        ];
+        const GALLERY_SLOTS = ['01', '02', '03', '04', '05', '06', '07', '08'];
+
+        function probeImageUrl(url) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => resolve(url);
+                img.onerror = () => resolve(null);
+                img.src = url;
+            });
+        }
+
+        async function loadGalleryManifest() {
+            try {
+                const res = await fetch('assets/galeria/galeria.json', { cache: 'no-store' });
+                if (!res.ok) return null;
+                const data = await res.json();
+                return Array.isArray(data) ? data : null;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        async function autoDetectGalleryItems() {
+            const manifest = await loadGalleryManifest();
+            if (manifest && manifest.length > 0) {
+                return manifest.map((entry, idx) => ({
+                    id: entry.id || `manifest-${idx + 1}`,
+                    title: entry.title || `${entry.category || 'Archivo'} ${String(idx + 1).padStart(2, '0')}`,
+                    category: entry.category || 'Moda',
+                    description: entry.description || 'Serie editorial detectada desde galeria.json.',
+                    url: entry.url || entry.localPath || '',
+                    localPath: entry.localPath || entry.url || '',
+                    locked: Boolean(entry.locked),
+                    password: entry.password || '',
+                    allowDownload: Boolean(entry.allowDownload)
+                })).filter(item => item.url);
+            }
+
+            const detected = [];
+            for (const cfg of GALLERY_FOLDERS) {
+                const checks = GALLERY_SLOTS.map(async (slot) => {
+                    const base = `assets/galeria/${cfg.folder}/${slot}`;
+                    const jpg = await probeImageUrl(`${base}.jpg`);
+                    const found = jpg || await probeImageUrl(`${base}.webp`);
+                    if (!found) return null;
+                    return {
+                        id: `auto-${cfg.folder}-${slot}`,
+                        title: `${cfg.category} ${slot}`,
+                        category: cfg.category,
+                        description: `Archivo local detectado en ${found}.`,
+                        url: found,
+                        localPath: found,
+                        locked: false,
+                        password: '',
+                        allowDownload: false
+                    };
+                });
+                const foundInFolder = (await Promise.all(checks)).filter(Boolean);
+                detected.push(...foundInFolder);
+            }
+            return detected;
+        }
+
+        async function initPortfolioGallery() {
+            const hasSavedLocal = Boolean(localStorage.getItem(STORAGE_KEY));
+            const detected = await autoDetectGalleryItems();
+
+            if (detected.length > 0 && !hasSavedLocal) {
+                portfolioData = detected;
+            } else if (detected.length > 0 && hasSavedLocal) {
+                const existingPaths = new Set(portfolioData.map(p => p.localPath || p.url));
+                const extras = detected.filter(d => !existingPaths.has(d.localPath));
+                if (extras.length > 0) {
+                    portfolioData = [...extras, ...portfolioData];
+                }
+            }
+            renderPortfolio(activeFilter);
+        }
+
+        // Inicialización
+        renderPortfolio('all');
+        initPortfolioGallery();
+        renderReels();
+        renderWorkshops();
+
+        // ======================== HERO CARRUSEL ALEATORIO (AUTO-DETECCIÓN 01-08) ========================
+        const heroSlidesData = [
+            { url: 'assets/01-portada-hero/01.jpg', localPath: 'assets/01-portada-hero/01.jpg', alt: 'Portada editorial 01 por Wicked Lo' },
+            { url: 'assets/01-portada-hero/02.jpg', localPath: 'assets/01-portada-hero/02.jpg', alt: 'Portada editorial 02 por Wicked Lo' },
+            { url: 'assets/01-portada-hero/03.jpg', localPath: 'assets/01-portada-hero/03.jpg', alt: 'Portada editorial 03 por Wicked Lo' },
+            { url: 'assets/01-portada-hero/04.jpg', localPath: 'assets/01-portada-hero/04.jpg', alt: 'Portada editorial 04 por Wicked Lo' },
+            { url: 'assets/01-portada-hero/05.jpg', localPath: 'assets/01-portada-hero/05.jpg', alt: 'Portada editorial 05 por Wicked Lo' },
+            { url: 'assets/01-portada-hero/06.jpg', localPath: 'assets/01-portada-hero/06.jpg', alt: 'Portada editorial 06 por Wicked Lo' },
+            { url: 'assets/01-portada-hero/07.jpg', localPath: 'assets/01-portada-hero/07.jpg', alt: 'Portada editorial 07 por Wicked Lo' },
+            { url: 'assets/01-portada-hero/08.jpg', localPath: 'assets/01-portada-hero/08.jpg', alt: 'Portada editorial 08 por Wicked Lo' }
+        ];
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        const heroCarouselEl = document.getElementById('hero-carousel');
+        const heroSlidesContainer = document.getElementById('hero-slides');
+        const heroDotsContainer = document.getElementById('hero-dots');
+
+        let shuffledHeroSlides = [];
+        let currentHeroIndex = 0;
+        let heroAutoTimer = null;
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        function checkImageExists(slide) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => resolve(slide);
+                img.onerror = () => resolve(null);
+                img.src = slide.url;
+            });
+        }
+
+        async function initHeroCarousel() {
+            if (!heroSlidesContainer || !heroDotsContainer) return;
+
+            const results = await Promise.all(heroSlidesData.map(checkImageExists));
+            const availableSlides = results.filter(Boolean);
+
+            shuffledHeroSlides = availableSlides.length > 0
+                ? shuffleArray(availableSlides)
+                : [{
+                    url: 'https://placehold.co/1600x850/111111/F5F4F0?text=WICKED+LO',
+                    localPath: '',
+                    alt: 'Wicked Lo'
+                }];
+
+            heroSlidesContainer.innerHTML = '';
+            heroDotsContainer.innerHTML = '';
+
+            shuffledHeroSlides.forEach((slide, idx) => {
+                const slideEl = document.createElement('div');
+                slideEl.className = `hero-slide ${idx === 0 ? 'active' : ''}`;
+                slideEl.innerHTML = `
+                    <img
+                        src="${slide.url}"
+                        data-local-path="${slide.localPath}"
+                        alt="${slide.alt}"
+                        class="w-full h-full object-cover object-center block"
+                    >
+                `;
+                heroSlidesContainer.appendChild(slideEl);
+
+                if (shuffledHeroSlides.length > 1) {
+                    const dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.setAttribute('role', 'tab');
+                    dot.setAttribute('aria-label', `Ver imagen ${idx + 1} de ${shuffledHeroSlides.length}`);
+                    dot.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+                    dot.className = idx === 0
+                        ? 'h-2 w-6 rounded-full bg-[#FFE500] transition-all duration-300 cursor-pointer'
+                        : 'h-2 w-2 rounded-full bg-[#F5F4F0]/45 hover:bg-[#F5F4F0] transition-all duration-300 cursor-pointer';
+                    dot.addEventListener('click', () => {
+                        goToHeroSlide(idx, true);
+                    });
+                    heroDotsContainer.appendChild(dot);
+                }
+            });
+
+            if (shuffledHeroSlides.length > 1) {
+                startHeroAutoPlay();
+            }
+        }
+
+        function goToHeroSlide(index, resetTimer = false) {
+            const total = shuffledHeroSlides.length;
+            if (total <= 1) return;
+            currentHeroIndex = (index + total) % total;
+
+            const slides = heroSlidesContainer.querySelectorAll('.hero-slide');
+            const dots = heroDotsContainer.querySelectorAll('button');
+
+            slides.forEach((el, i) => {
+                el.classList.toggle('active', i === currentHeroIndex);
+            });
+
+            dots.forEach((dot, i) => {
+                const isActive = i === currentHeroIndex;
+                dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                dot.className = isActive
+                    ? 'h-2 w-6 rounded-full bg-[#FFE500] transition-all duration-300 cursor-pointer'
+                    : 'h-2 w-2 rounded-full bg-[#F5F4F0]/45 hover:bg-[#F5F4F0] transition-all duration-300 cursor-pointer';
+            });
+
+            if (resetTimer) {
+                restartHeroAutoPlay();
+            }
+        }
+
+        function startHeroAutoPlay() {
+            stopHeroAutoPlay();
+            if (shuffledHeroSlides.length <= 1) return;
+            heroAutoTimer = setInterval(() => {
+                goToHeroSlide(currentHeroIndex + 1, false);
+            }, 5500);
+        }
+
+        function stopHeroAutoPlay() {
+            if (heroAutoTimer) {
+                clearInterval(heroAutoTimer);
+                heroAutoTimer = null;
+            }
+        }
+
+        function restartHeroAutoPlay() {
+            startHeroAutoPlay();
+        }
+
+        if (heroCarouselEl) {
+            heroCarouselEl.addEventListener('mouseenter', stopHeroAutoPlay);
+            heroCarouselEl.addEventListener('mouseleave', startHeroAutoPlay);
+
+            heroCarouselEl.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+                stopHeroAutoPlay();
+            }, { passive: true });
+
+            heroCarouselEl.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchStartX - touchEndX;
+                if (Math.abs(diff) > 40) {
+                    if (diff > 0) {
+                        goToHeroSlide(currentHeroIndex + 1, true);
+                    } else {
+                        goToHeroSlide(currentHeroIndex - 1, true);
+                    }
+                } else {
+                    startHeroAutoPlay();
+                }
+            }, { passive: true });
+        }
+
+        initHeroCarousel();
+    </script>
+</body>
+</html>
