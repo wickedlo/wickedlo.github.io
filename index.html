@@ -239,7 +239,7 @@
 
         <!-- Fotografía horizontal focal anclada FLUSH contra el borde inferior #141414 -->
         <div class="max-w-6xl mx-auto w-full px-5 sm:px-0">
-            <div id="hero-carousel" class="relative w-full aspect-[16/9] sm:aspect-[16/8.5] overflow-hidden bg-ink border-x border-t border-ink/15 select-none" aria-roledescription="carousel" aria-label="Portada destacada de Wicked Lo">
+            <div id="hero-carousel" class="group relative w-full aspect-[16/9] sm:aspect-[16/8.5] overflow-hidden bg-ink border-x border-t border-ink/15 select-none" aria-roledescription="carousel" aria-label="Portada destacada de Wicked Lo">
                 <!-- Slides generados dinámicamente en orden aleatorio -->
                 <div id="hero-slides" class="absolute inset-0"></div>
 
@@ -1935,7 +1935,7 @@
                         src="${slide.url}"
                         data-local-path="${slide.localPath}"
                         alt="${escapeHtml(slide.alt)}"
-                        class="w-full h-full object-cover object-center block"
+                        class="w-full h-full object-cover object-center block grayscale contrast-110 group-hover:grayscale-0 transition-all duration-700"
                     >
                 `;
                 heroSlidesContainer.appendChild(slideEl);
