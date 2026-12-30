@@ -22,6 +22,7 @@ subir el archivo con el nombre correcto en su carpeta.
 
 Opcional: `assets/galeria/galeria.json` (manifiesto). Si existe y tiene
 entradas, el index lo usa en vez de autodetectar las carpetas de galería.
+Para textos usar `assets/captions.json` (ver abajo), no ese manifiesto.
 
 Notas:
 
@@ -50,4 +51,50 @@ numeradas 01–08 de Lo, hay que ajustar el código del index.
 
 Cuando Lo pase fotos o reels de una categoría, van en su carpeta
 correspondiente de la tabla de arriba, con el siguiente número libre
-(01–08) y, en reels, su portada JPG con el mismo número.
+(01–08) y, en reels, su portada JPG con el mismo número. Si Lo da el
+título y la nota de esa foto/reel, se escriben en `assets/captions.json`
+en su categoría/slot y ese archivo se sube junto con el material.
+
+## Captions: título y nota por foto/reel (`assets/captions.json`)
+
+Los textos de cada tarjeta se gestionan en **`assets/captions.json`**, sin
+tocar el código. Cada foto o reel se identifica por su **categoría y su
+número de slot 01–08** (el mismo número del archivo):
+
+```json
+{
+  "galeria": {
+    "moda":      { "01": { "titulo": "Silueta en Estudio I", "nota": "Editorial minimalista…" } },
+    "backstage": { "01": { "titulo": "", "nota": "" } },
+    "eventos":   { "01": { "titulo": "", "nota": "" } }
+  },
+  "reels":   { "01": { "titulo": "", "nota": "" } },
+  "portada": { "01": { "titulo": "", "nota": "" } }
+}
+```
+
+- La tarjeta muestra `NO. nn · Categoría`, el título en mayúsculas y la nota
+  debajo, con el mismo estilo de siempre. La categoría sale de la carpeta
+  (`moda` → Moda, etc.); opcionalmente se puede forzar con `"categoria"`:
+  `"Moda"`, `"Backstage"` o `"Eventos"`.
+- `titulo`/`nota` vacíos = no se muestra ese texto (la foto real sin caption
+  se ve con título genérico tipo «Moda 01» y sin nota). Si `captions.json`
+  falta o está dañado, la página funciona igual con los textos por defecto.
+- Opcionales por foto de galería: `"descargar": true/false` (botón
+  DESCARGAR), `"bloqueada": true/false` y `"pin": "1234"` (tarjeta privada
+  con PIN). Ojo: el PIN queda visible en este archivo público; es solo una
+  barrera visual, no seguridad real.
+- `reels`: título, nota y categoría de cada clip. `portada`: título/nota se
+  usan como texto alternativo (alt) de la foto de portada; no se pinta texto
+  sobre el hero.
+- Los textos con `"_ejemplo": true` son los de la plantilla (Silueta en
+  Estudio I, Preparación Tras Bastidores, Pasarela Nocturna, etc.): solo se
+  ven mientras no haya fotos reales de galería y **nunca** se aplican a una
+  foto real subida. Para usar uno en una foto real, se edita el texto y se
+  borra la línea `_ejemplo`.
+- Cuando aparece la primera foto real de galería, las 6 tarjetas de ejemplo
+  (con fotos de Unsplash, incluida la bloqueada con PIN) desaparecen y solo
+  se muestran las fotos reales detectadas.
+- No usar `assets/galeria/galeria.json` para captions: ese manifiesto, si
+  existe, **sustituye** la autodetección y habría que listar cada foto a
+  mano. `captions.json` es solo la capa de textos sobre la autodetección.

@@ -833,6 +833,84 @@
             { title: 'Reel 08', category: 'Clips Verticales', caption: 'Secuencia vertical 9:16.', poster: 'assets/reels/08.jpg', localPath: 'assets/reels/08.mp4', src: 'assets/reels/08.mp4' }
         ];
 
+
+        // ======================== CAPTIONS (assets/captions.json) ========================
+        // Textos gestionables sin tocar código: cada foto/reel se identifica por
+        // categoría + slot 01-08 (el número del archivo). Si el archivo falta,
+        // está vacío o es inválido, la página se ve como siempre, sin romperse.
+        // Las entradas con "_ejemplo": true solo se aplican a las tarjetas de
+        // ejemplo de la plantilla, nunca a fotos reales subidas a assets/.
+        let captionsData = null;
+        let captionsPromise = null;
+
+        function loadCaptions() {
+            if (!captionsPromise) {
+                captionsPromise = (async () => {
+                    try {
+                        const res = await fetch('assets/captions.json', { cache: 'no-store' });
+                        if (res.ok) {
+                            const data = await res.json();
+                            if (data && typeof data === 'object') captionsData = data;
+                        }
+                    } catch (_) { /* sin captions.json: se usan los textos por defecto */ }
+                    return captionsData;
+                })();
+            }
+            return captionsPromise;
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, (c) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+        }
+
+        function captionEntry(section, folder, slot) {
+            const sec = captionsData && captionsData[section];
+            if (!sec || typeof sec !== 'object') return null;
+            const entry = folder ? (sec[folder] && sec[folder][slot]) : sec[slot];
+            return (entry && typeof entry === 'object') ? entry : null;
+        }
+
+        function applyGalleryCaption(item, isRealFile) {
+            const match = String(item.localPath || item.url || '')
+                .match(/assets\/galeria\/(moda|backstage|eventos)\/(0[1-8])\.(?:jpg|webp)$/i);
+            if (!match) return item;
+            const cap = captionEntry('galeria', match[1].toLowerCase(), match[2]);
+            if (!cap || (cap._ejemplo && isRealFile)) return item;
+            const titulo = cap.titulo || cap.title;
+            const nota = (cap.nota !== undefined) ? cap.nota : cap.description;
+            if (titulo) item.title = titulo;
+            if (nota !== undefined && nota !== null) item.description = nota;
+            if (['Moda', 'Backstage', 'Eventos'].includes(cap.categoria)) item.category = cap.categoria;
+            if (typeof cap.descargar === 'boolean') item.allowDownload = cap.descargar;
+            if (typeof cap.bloqueada === 'boolean') item.locked = cap.bloqueada;
+            if (cap.pin !== undefined) item.password = String(cap.pin);
+            return item;
+        }
+
+        function applyReelCaption(reel, slot) {
+            const cap = captionEntry('reels', null, slot);
+            if (!cap || cap._ejemplo) return reel;
+            const titulo = cap.titulo || cap.title;
+            const nota = (cap.nota !== undefined) ? cap.nota : cap.caption;
+            return {
+                ...reel,
+                title: titulo || reel.title,
+                caption: (nota !== undefined && nota !== null) ? nota : reel.caption,
+                category: cap.categoria || reel.category
+            };
+        }
+
+        function applyHeroCaption(slide, slot) {
+            const cap = captionEntry('portada', null, slot);
+            if (!cap || cap._ejemplo) return slide;
+            const titulo = cap.titulo || cap.title;
+            if (!titulo) return slide;
+            const nota = cap.nota || cap.description;
+            return { ...slide, alt: nota ? `${titulo} — ${nota}` : titulo };
+        }
+
         // Datos de talleres / formaciones
         const workshopsData = [
             {
@@ -1026,11 +1104,11 @@
                 const card = document.createElement('article');
                 card.className = 'gallery-card group flex flex-col';
                 card.innerHTML = `
-                    <button type="button" class="card-open-btn relative w-full aspect-[4/5] overflow-hidden bg-surface border border-white/10 text-left focus:outline-none focus:ring-2 focus:ring-accent cursor-pointer" aria-label="Abrir ${item.title}">
+                    <button type="button" class="card-open-btn relative w-full aspect-[4/5] overflow-hidden bg-surface border border-white/10 text-left focus:outline-none focus:ring-2 focus:ring-accent cursor-pointer" aria-label="Abrir ${escapeHtml(item.title)}">
                         <img
                             src="${item.url}"
                             data-local-path="${item.localPath || ''}"
-                            alt="${item.title}"
+                            alt="${escapeHtml(item.title)}"
                             loading="lazy"
                             class="w-full h-full object-cover grayscale contrast-110 ${isLocked ? 'blur-md scale-105 opacity-70' : 'group-hover:grayscale-0'}"
                             onerror="this.src='https://placehold.co/800x1000/1C1C1C/9A9A95?text=${encodeURIComponent(item.category)}'"
@@ -1055,7 +1133,7 @@
                     <div class="pt-4 pb-5 border-b border-white/10 flex-1 flex flex-col">
                         <div class="flex items-center justify-between gap-2 mb-1.5">
                             <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-accent">
-                                NO. ${String(index + 1).padStart(2, '0')} · ${item.category}
+                                NO. ${String(index + 1).padStart(2, '0')} · ${escapeHtml(item.category)}
                             </span>
                             ${(!isLocked && item.allowDownload) ? `
                             <button type="button" class="card-download-btn text-[10px] font-mono uppercase tracking-[0.18em] text-paper/75 hover:text-accent transition-colors cursor-pointer">
@@ -1064,10 +1142,10 @@
                             ` : ''}
                         </div>
                         <h3 class="font-helvetica font-bold text-base uppercase text-paper group-hover:text-accent transition-colors leading-snug">
-                            ${item.title}
+                            ${escapeHtml(item.title)}
                         </h3>
                         <p class="text-xs sm:text-sm text-muted font-light mt-1.5 leading-relaxed">
-                            ${item.description || ''}
+                            ${escapeHtml(item.description || '')}
                         </p>
                     </div>
                 `;
@@ -1122,9 +1200,12 @@
 
         async function renderReels() {
             if (!reelsGrid) return;
-            const results = await Promise.all(reelsData.map(checkMediaExists));
+            await loadCaptions();
+            const captionedReels = reelsData.map((reel, i) =>
+                applyReelCaption(reel, String(i + 1).padStart(2, '0')));
+            const results = await Promise.all(captionedReels.map(checkMediaExists));
             const availableReels = results.filter(Boolean);
-            const reelsToRender = availableReels.length > 0 ? availableReels : reelsData.slice(0, 4);
+            const reelsToRender = availableReels.length > 0 ? availableReels : captionedReels.slice(0, 4);
 
             reelsGrid.innerHTML = '';
 
@@ -1137,7 +1218,7 @@
                         <img
                             src="${reel.poster}"
                             data-local-path="${reel.localPath}"
-                            alt="${reel.title}"
+                            alt="${escapeHtml(reel.title)}"
                             loading="lazy"
                             class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
                             onerror="this.src='https://placehold.co/540x960/1C1C1C/FFE500?text=${encodeURIComponent(reel.title)}'"
@@ -1152,9 +1233,9 @@
                         </span>
                     </div>
                     <div class="pt-3">
-                        <p class="text-[10px] font-mono uppercase tracking-[0.2em] text-accent">${reel.category}</p>
-                        <h3 class="font-helvetica font-bold text-xs sm:text-sm uppercase text-paper mt-1 group-hover:text-accent transition-colors">${reel.title}</h3>
-                        <p class="text-[11px] text-muted font-light mt-0.5 leading-snug">${reel.caption}</p>
+                        <p class="text-[10px] font-mono uppercase tracking-[0.2em] text-accent">${escapeHtml(reel.category)}</p>
+                        <h3 class="font-helvetica font-bold text-xs sm:text-sm uppercase text-paper mt-1 group-hover:text-accent transition-colors">${escapeHtml(reel.title)}</h3>
+                        <p class="text-[11px] text-muted font-light mt-0.5 leading-snug">${escapeHtml(reel.caption)}</p>
                     </div>
                 `;
                 btn.addEventListener('click', () => openVideoLightbox(reel));
@@ -1546,7 +1627,7 @@
                 const row = document.createElement('div');
                 row.className = 'flex items-center gap-3 p-3 bg-ink border border-white/10';
                 row.innerHTML = `
-                    <img src="${item.url}" alt="${item.title}" class="w-12 h-14 object-cover flex-shrink-0 border border-white/10" onerror="this.src='https://placehold.co/100x120/1C1C1C/9A9A95?text=IMG'">
+                    <img src="${item.url}" alt="${escapeHtml(item.title)}" class="w-12 h-14 object-cover flex-shrink-0 border border-white/10" onerror="this.src='https://placehold.co/100x120/1C1C1C/9A9A95?text=IMG'">
                     <div class="min-w-0 flex-1">
                         <div class="flex flex-wrap items-center gap-1.5">
                             <span class="text-[10px] font-mono uppercase tracking-[0.18em] text-accent">${item.category}</span>
@@ -1711,6 +1792,7 @@
         }
 
         async function autoDetectGalleryItems() {
+            await loadCaptions();
             const manifest = await loadGalleryManifest();
             if (manifest && manifest.length > 0) {
                 return manifest.map((entry, idx) => ({
@@ -1723,7 +1805,8 @@
                     locked: Boolean(entry.locked),
                     password: entry.password || '',
                     allowDownload: Boolean(entry.allowDownload)
-                })).filter(item => item.url);
+                })).filter(item => item.url)
+                  .map(item => applyGalleryCaption(item, true));
             }
 
             const detected = [];
@@ -1737,7 +1820,7 @@
                         id: `auto-${cfg.folder}-${slot}`,
                         title: `${cfg.category} ${slot}`,
                         category: cfg.category,
-                        description: `Archivo local detectado en ${found}.`,
+                        description: '',
                         url: found,
                         localPath: found,
                         locked: false,
@@ -1748,12 +1831,23 @@
                 const foundInFolder = (await Promise.all(checks)).filter(Boolean);
                 detected.push(...foundInFolder);
             }
+            const folderOrder = { moda: 0, backstage: 1, eventos: 2 };
+            detected.forEach(item => applyGalleryCaption(item, true));
+            detected.sort((a, b) => {
+                const pa = String(a.localPath).match(/galeria\/(\w+)\/(\d+)\./) || [];
+                const pb = String(b.localPath).match(/galeria\/(\w+)\/(\d+)\./) || [];
+                return (pa[2] || '').localeCompare(pb[2] || '')
+                    || ((folderOrder[pa[1]] ?? 9) - (folderOrder[pb[1]] ?? 9));
+            });
             return detected;
         }
 
         async function initPortfolioGallery() {
             const hasSavedLocal = Boolean(localStorage.getItem(STORAGE_KEY));
             const detected = await autoDetectGalleryItems();
+            if (detected.length === 0 && !hasSavedLocal) {
+                portfolioData = portfolioData.map(item => applyGalleryCaption({ ...item }, false));
+            }
 
             if (detected.length > 0 && !hasSavedLocal) {
                 portfolioData = detected;
@@ -1816,7 +1910,10 @@
         async function initHeroCarousel() {
             if (!heroSlidesContainer || !heroDotsContainer) return;
 
-            const results = await Promise.all(heroSlidesData.map(checkImageExists));
+            await loadCaptions();
+            const captionedSlides = heroSlidesData.map((slide, i) =>
+                applyHeroCaption(slide, String(i + 1).padStart(2, '0')));
+            const results = await Promise.all(captionedSlides.map(checkImageExists));
             const availableSlides = results.filter(Boolean);
 
             shuffledHeroSlides = availableSlides.length > 0
@@ -1837,7 +1934,7 @@
                     <img
                         src="${slide.url}"
                         data-local-path="${slide.localPath}"
-                        alt="${slide.alt}"
+                        alt="${escapeHtml(slide.alt)}"
                         class="w-full h-full object-cover object-center block"
                     >
                 `;
