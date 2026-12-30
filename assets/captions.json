@@ -1,0 +1,181 @@
+{
+  "_instrucciones": "Captions de la página de Wicked Lo. Cada foto/reel se identifica por su categoría y su número de slot 01-08 (el mismo número del archivo, p. ej. assets/galeria/moda/01.jpg = galeria.moda.01). Escribe titulo y nota; deja vacíos los que no quieras mostrar. Los marcados con _ejemplo son textos de ejemplo de la plantilla: solo se ven en las tarjetas de ejemplo y NO se aplican a fotos reales; para usar uno en una foto real, edita el texto y borra la línea _ejemplo. Opcional por foto de galería: categoria (Moda/Backstage/Eventos, si quieres mostrarla en otra categoría), descargar (true/false), bloqueada (true/false) y pin. Ojo: el pin queda visible en este archivo público, es solo una barrera visual, no seguridad real.",
+  "galeria": {
+    "moda": {
+      "01": {
+        "titulo": "Silueta en Estudio I",
+        "nota": "Editorial minimalista con luz direccional y alto contraste en estudio.",
+        "_ejemplo": true
+      },
+      "02": {
+        "titulo": "Editorial Monocromático",
+        "nota": "Serie en escala de grises enfocada en estructura, postura y actitud.",
+        "_ejemplo": true
+      },
+      "03": {
+        "titulo": "",
+        "nota": ""
+      },
+      "04": {
+        "titulo": "",
+        "nota": ""
+      },
+      "05": {
+        "titulo": "",
+        "nota": ""
+      },
+      "06": {
+        "titulo": "",
+        "nota": ""
+      },
+      "07": {
+        "titulo": "",
+        "nota": ""
+      },
+      "08": {
+        "titulo": "",
+        "nota": ""
+      }
+    },
+    "backstage": {
+      "01": {
+        "titulo": "Preparación Tras Bastidores",
+        "nota": "Maquillaje, estilismo y concentración minutos antes de abrir pasarela.",
+        "_ejemplo": true
+      },
+      "02": {
+        "titulo": "Línea de Salida",
+        "nota": "Retrato documental en el momento exacto antes de entrar a escena.",
+        "_ejemplo": true
+      },
+      "03": {
+        "titulo": "",
+        "nota": ""
+      },
+      "04": {
+        "titulo": "",
+        "nota": ""
+      },
+      "05": {
+        "titulo": "",
+        "nota": ""
+      },
+      "06": {
+        "titulo": "",
+        "nota": ""
+      },
+      "07": {
+        "titulo": "",
+        "nota": ""
+      },
+      "08": {
+        "titulo": "",
+        "nota": ""
+      }
+    },
+    "eventos": {
+      "01": {
+        "titulo": "Pasarela Nocturna",
+        "nota": "Galería privada del desfile. Desbloquea con PIN para ver y descargar en alta resolución.",
+        "_ejemplo": true
+      },
+      "02": {
+        "titulo": "Lanzamiento & Afterparty",
+        "nota": "Energía y movimiento durante presentación de colección en Maracaibo.",
+        "_ejemplo": true
+      },
+      "03": {
+        "titulo": "",
+        "nota": ""
+      },
+      "04": {
+        "titulo": "",
+        "nota": ""
+      },
+      "05": {
+        "titulo": "",
+        "nota": ""
+      },
+      "06": {
+        "titulo": "",
+        "nota": ""
+      },
+      "07": {
+        "titulo": "",
+        "nota": ""
+      },
+      "08": {
+        "titulo": "",
+        "nota": ""
+      }
+    }
+  },
+  "reels": {
+    "01": {
+      "titulo": "",
+      "nota": ""
+    },
+    "02": {
+      "titulo": "",
+      "nota": ""
+    },
+    "03": {
+      "titulo": "",
+      "nota": ""
+    },
+    "04": {
+      "titulo": "",
+      "nota": ""
+    },
+    "05": {
+      "titulo": "",
+      "nota": ""
+    },
+    "06": {
+      "titulo": "",
+      "nota": ""
+    },
+    "07": {
+      "titulo": "",
+      "nota": ""
+    },
+    "08": {
+      "titulo": "",
+      "nota": ""
+    }
+  },
+  "portada": {
+    "01": {
+      "titulo": "",
+      "nota": ""
+    },
+    "02": {
+      "titulo": "",
+      "nota": ""
+    },
+    "03": {
+      "titulo": "",
+      "nota": ""
+    },
+    "04": {
+      "titulo": "",
+      "nota": ""
+    },
+    "05": {
+      "titulo": "",
+      "nota": ""
+    },
+    "06": {
+      "titulo": "",
+      "nota": ""
+    },
+    "07": {
+      "titulo": "",
+      "nota": ""
+    },
+    "08": {
+      "titulo": "",
+      "nota": ""
+    }
+  }
+}
