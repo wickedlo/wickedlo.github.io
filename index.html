@@ -588,8 +588,8 @@
         </button>
 
         <div class="flex flex-col items-center justify-center max-w-sm w-full">
-            <div class="relative w-full aspect-[9/16] max-h-[75vh] bg-black border border-white/15 overflow-hidden">
-                <video id="video-lightbox-player" class="w-full h-full object-cover" controls loop playsinline muted preload="metadata">
+            <div class="relative w-full aspect-[9/16] max-h-[75vh] bg-black border border-white/15 overflow-hidden" style="width:min(100%,calc(75vh * 9 / 16));margin-inline:auto">
+                <video id="video-lightbox-player" class="w-full h-full object-contain" controls loop playsinline muted preload="metadata">
                     <source id="video-lightbox-src" src="" type="video/mp4">
                 </video>
             </div>
