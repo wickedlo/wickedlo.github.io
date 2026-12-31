@@ -1919,7 +1919,7 @@
             type: 'video',
             url: 'assets/01-portada-hero/04.mp4',
             localPath: 'assets/01-portada-hero/04.mp4',
-            poster: 'assets/01-portada-hero/01.jpg',
+            poster: 'assets/01-portada-hero/04-poster.jpg',
             alt: 'Video de pasarela por Wicked Lo'
         };
 
@@ -1939,8 +1939,13 @@
             if (!heroSlidesContainer || !heroDotsContainer) return;
 
             await loadCaptions();
-            const captionedSlides = heroSlidesData.map((slide, i) =>
-                applyHeroCaption(slide, String(i + 1).padStart(2, '0')));
+            // Foto 01 (pasarela) bajada de portada el 2026-12-31: ya vive en
+            // movimiento como video 04.mp4. El archivo 01.jpg se conserva en
+            // el repo, pero no se muestra como lámina del hero.
+            const captionedSlides = heroSlidesData
+                .map((slide, i) => ({ slide, slot: String(i + 1).padStart(2, '0') }))
+                .filter(({ slot }) => slot !== '01')
+                .map(({ slide, slot }) => applyHeroCaption(slide, slot));
             const results = await Promise.all(captionedSlides.map(checkImageExists));
             const availableSlides = results.filter(Boolean);
             const videoSlide = await checkVideoExists(heroVideoSlide);
@@ -1953,9 +1958,9 @@
                     alt: 'Wicked Lo'
                 }];
 
-            // Video entre las fotos de portada (segunda lámina)
+            // Video de pasarela como primera lámina de portada
             if (videoSlide && availableSlides.length > 0) {
-                shuffledHeroSlides.splice(1, 0, videoSlide);
+                shuffledHeroSlides.splice(0, 0, videoSlide);
             }
 
             heroSlidesContainer.innerHTML = '';
