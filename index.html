@@ -111,6 +111,14 @@
             opacity: 1;
             pointer-events: auto;
         }
+        /* Video de portada: oscuro editorial, B/N -> color al hover */
+        .hero-video {
+            filter: grayscale(1) contrast(1.1) brightness(0.82);
+            transition: filter 700ms ease;
+        }
+        #hero-carousel:hover .hero-video {
+            filter: grayscale(0) contrast(1.05) brightness(0.9);
+        }
 
         /* Zona Drag & Drop */
         .dropzone-active {
@@ -1907,6 +1915,26 @@
             });
         }
 
+        const heroVideoSlide = {
+            type: 'video',
+            url: 'assets/01-portada-hero/04.mp4',
+            localPath: 'assets/01-portada-hero/04.mp4',
+            poster: 'assets/01-portada-hero/01.jpg',
+            alt: 'Video de pasarela por Wicked Lo'
+        };
+
+        function checkVideoExists(slide) {
+            return new Promise((resolve) => {
+                const video = document.createElement('video');
+                const timer = setTimeout(() => resolve(null), 8000);
+                video.preload = 'metadata';
+                video.muted = true;
+                video.onloadedmetadata = () => { clearTimeout(timer); resolve(slide); };
+                video.onerror = () => { clearTimeout(timer); resolve(null); };
+                video.src = slide.url;
+            });
+        }
+
         async function initHeroCarousel() {
             if (!heroSlidesContainer || !heroDotsContainer) return;
 
@@ -1915,6 +1943,7 @@
                 applyHeroCaption(slide, String(i + 1).padStart(2, '0')));
             const results = await Promise.all(captionedSlides.map(checkImageExists));
             const availableSlides = results.filter(Boolean);
+            const videoSlide = await checkVideoExists(heroVideoSlide);
 
             shuffledHeroSlides = availableSlides.length > 0
                 ? shuffleArray(availableSlides)
@@ -1924,13 +1953,27 @@
                     alt: 'Wicked Lo'
                 }];
 
+            // Video entre las fotos de portada (segunda lámina)
+            if (videoSlide && availableSlides.length > 0) {
+                shuffledHeroSlides.splice(1, 0, videoSlide);
+            }
+
             heroSlidesContainer.innerHTML = '';
             heroDotsContainer.innerHTML = '';
 
             shuffledHeroSlides.forEach((slide, idx) => {
                 const slideEl = document.createElement('div');
                 slideEl.className = `hero-slide ${idx === 0 ? 'active' : ''}`;
-                slideEl.innerHTML = `
+                slideEl.innerHTML = slide.type === 'video' ? `
+                    <video
+                        src="${slide.url}"
+                        poster="${slide.poster}"
+                        data-local-path="${slide.localPath}"
+                        aria-label="${escapeHtml(slide.alt)}"
+                        class="hero-video w-full h-full object-cover object-center block"
+                        autoplay muted loop playsinline preload="auto"
+                    ></video>
+                ` : `
                     <img
                         src="${slide.url}"
                         data-local-path="${slide.localPath}"
@@ -1939,6 +1982,8 @@
                     >
                 `;
                 heroSlidesContainer.appendChild(slideEl);
+                const heroVideoEl = slideEl.querySelector('video');
+                if (heroVideoEl && idx !== 0) heroVideoEl.pause();
 
                 if (shuffledHeroSlides.length > 1) {
                     const dot = document.createElement('button');
@@ -1971,6 +2016,14 @@
 
             slides.forEach((el, i) => {
                 el.classList.toggle('active', i === currentHeroIndex);
+                const video = el.querySelector('video');
+                if (video) {
+                    if (i === currentHeroIndex) {
+                        video.play().catch(() => {});
+                    } else {
+                        video.pause();
+                    }
+                }
             });
 
             dots.forEach((dot, i) => {
@@ -1989,14 +2042,17 @@
         function startHeroAutoPlay() {
             stopHeroAutoPlay();
             if (shuffledHeroSlides.length <= 1) return;
-            heroAutoTimer = setInterval(() => {
+            const current = shuffledHeroSlides[currentHeroIndex];
+            const delay = current && current.type === 'video' ? 7500 : 5500;
+            heroAutoTimer = setTimeout(() => {
                 goToHeroSlide(currentHeroIndex + 1, false);
-            }, 5500);
+                startHeroAutoPlay();
+            }, delay);
         }
 
         function stopHeroAutoPlay() {
             if (heroAutoTimer) {
-                clearInterval(heroAutoTimer);
+                clearTimeout(heroAutoTimer);
                 heroAutoTimer = null;
             }
         }
