@@ -152,6 +152,21 @@
             letter-spacing: 0.24em;
         }
 
+        /* Panel oscuro tipo blog: la foto se funde y muestra título/leyenda */
+        .album-panel {
+            background: #141414;
+            opacity: 0;
+            transition: opacity 0.45s ease;
+        }
+        .gallery-card:hover .album-panel,
+        .gallery-card:focus-within .album-panel { opacity: 1; }
+        .gallery-card .card-photo { transition: opacity 0.45s ease, filter 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+        .gallery-card:hover .card-photo:not(.blur-md),
+        .gallery-card:focus-within .card-photo:not(.blur-md) { opacity: 0; }
+        .album-thumb img { filter: grayscale(1); transition: filter 0.45s ease; }
+        .album-thumb:hover img, .album-thumb:focus img { filter: grayscale(0); }
+        #album-modal { transition: opacity 0.2s ease; }
+
         /* Transiciones de modales */
         #lightbox, #video-lightbox {
             transition: opacity 0.2s ease;
@@ -528,6 +543,24 @@
     </main>
 
     <!-- ======================== 9. VISOR LIGHTBOX DE FOTOS ======================== -->
+    <!-- Álbum galería: fotos 01-10 de la categoría, títulos desde captions.json -->
+    <div id="album-modal" class="fixed inset-0 z-[98] hidden items-start justify-center overflow-y-auto p-4 sm:p-8 opacity-0" style="background:rgba(20,20,20,0.97)" role="dialog" aria-modal="true" aria-label="Álbum de fotografías">
+        <div class="w-full max-w-[1200px] py-6">
+            <div class="flex items-start justify-between gap-4 mb-6">
+                <div>
+                    <p id="album-modal-kicker" class="text-[11px] font-mono uppercase tracking-[0.24em] text-accent"></p>
+                    <h3 id="album-modal-title" class="font-helvetica font-bold text-2xl sm:text-4xl uppercase text-paper mt-1"></h3>
+                    <p id="album-modal-note" class="text-sm text-muted font-light mt-2"></p>
+                </div>
+                <button id="album-modal-close" type="button" aria-label="Cerrar álbum" class="p-3 border border-white/20 text-paper hover:border-accent hover:text-accent transition-colors cursor-pointer shrink-0">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="album-modal-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
+            <p id="album-modal-empty" class="hidden text-sm text-muted py-10 text-center">Aún no hay fotos en este álbum.</p>
+        </div>
+    </div>
+
     <div id="lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-ink/95 backdrop-blur-md p-4 sm:p-8 opacity-0" role="dialog" aria-modal="true" aria-label="Visor de fotografía">
         <button id="lightbox-close" type="button" aria-label="Cerrar visor" class="absolute top-4 right-4 sm:top-8 sm:right-8 p-3 border border-white/20 text-paper hover:border-accent hover:text-accent transition-colors z-10 cursor-pointer">
             <i data-lucide="x" class="w-5 h-5"></i>
@@ -844,7 +877,9 @@
 
         // ======================== CAPTIONS (assets/captions.json) ========================
         // Textos gestionables sin tocar código: cada foto/reel se identifica por
-        // categoría + slot 01-08 (el número del archivo). Si el archivo falta,
+        // categoría + slot 01-10 (el número del archivo). titulo/nota alimentan el
+        // panel oscuro al pasar el cursor y el encabezado del álbum; album_titulo/
+        // album_nota (opcionales) sobrescriben solo el encabezado del álbum. Si el archivo falta,
         // está vacío o es inválido, la página se ve como siempre, sin romperse.
         // Las entradas con "_ejemplo": true solo se aplican a las tarjetas de
         // ejemplo de la plantilla, nunca a fotos reales subidas a assets/.
@@ -882,8 +917,10 @@
 
         function applyGalleryCaption(item, isRealFile) {
             const match = String(item.localPath || item.url || '')
-                .match(/assets\/galeria\/(moda|backstage|eventos)\/(0[1-8])\.(?:jpg|webp)$/i);
+                .match(/assets\/galeria\/(moda|backstage|eventos)\/(0[1-9]|10)\.(?:jpg|webp)$/i);
             if (!match) return item;
+            item.folder = match[1].toLowerCase();
+            item.slot = match[2];
             const cap = captionEntry('galeria', match[1].toLowerCase(), match[2]);
             if (!cap || (cap._ejemplo && isRealFile)) return item;
             const titulo = cap.titulo || cap.title;
@@ -894,6 +931,9 @@
             if (typeof cap.descargar === 'boolean') item.allowDownload = cap.descargar;
             if (typeof cap.bloqueada === 'boolean') item.locked = cap.bloqueada;
             if (cap.pin !== undefined) item.password = String(cap.pin);
+            // Encabezado del álbum (opcional; si falta usa titulo/nota de la tarjeta)
+            if (cap.album_titulo) item.albumTitle = cap.album_titulo;
+            if (cap.album_nota) item.albumNote = cap.album_nota;
             return item;
         }
 
@@ -1112,13 +1152,13 @@
                 const card = document.createElement('article');
                 card.className = 'gallery-card group flex flex-col';
                 card.innerHTML = `
-                    <button type="button" class="card-open-btn relative w-full aspect-[4/5] overflow-hidden bg-surface border border-white/10 text-left focus:outline-none focus:ring-2 focus:ring-accent cursor-pointer" aria-label="Abrir ${escapeHtml(item.title)}">
+                    <button type="button" class="card-open-btn relative w-full aspect-[4/5] overflow-hidden bg-surface border border-white/10 text-left focus:outline-none focus:ring-2 focus:ring-accent cursor-pointer" aria-label="Ver álbum ${escapeHtml(item.title)}">
                         <img
                             src="${item.url}"
                             data-local-path="${item.localPath || ''}"
                             alt="${escapeHtml(item.title)}"
                             loading="lazy"
-                            class="w-full h-full object-cover grayscale contrast-110 ${isLocked ? 'blur-md scale-105 opacity-70' : 'group-hover:grayscale-0'}"
+                            class="card-photo w-full h-full object-cover grayscale contrast-110 ${isLocked ? 'blur-md scale-105 opacity-70' : 'group-hover:grayscale-0'}"
                             onerror="this.src='https://placehold.co/800x1000/1C1C1C/9A9A95?text=${encodeURIComponent(item.category)}'"
                         >
                         ${isLocked ? `
@@ -1131,9 +1171,16 @@
                             </span>
                         </div>
                         ` : `
-                        <div class="absolute inset-0 bg-ink/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                            <span class="px-4 py-2 bg-ink/85 border border-white/25 text-[10px] font-mono uppercase tracking-[0.22em] text-paper">
-                                Ver foto →
+                        <div class="album-panel absolute inset-0 flex flex-col justify-center p-6 sm:p-8 text-left">
+                            <span class="text-[10px] font-mono uppercase tracking-[0.24em] text-accent">
+                                NO. ${escapeHtml(item.slot || String(index + 1).padStart(2, '0'))} · ${escapeHtml(item.category)}
+                            </span>
+                            <span class="font-helvetica font-bold text-2xl sm:text-3xl uppercase text-paper leading-tight mt-2">
+                                ${escapeHtml(item.title)}
+                            </span>
+                            ${item.description ? `<span class="text-xs sm:text-sm text-muted font-light mt-2 leading-relaxed">${escapeHtml(item.description)}</span>` : ''}
+                            <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-accent mt-4">
+                                Ver álbum →
                             </span>
                         </div>
                         `}
@@ -1149,19 +1196,13 @@
                             </button>
                             ` : ''}
                         </div>
-                        <h3 class="font-helvetica font-bold text-base uppercase text-paper group-hover:text-accent transition-colors leading-snug">
-                            ${escapeHtml(item.title)}
-                        </h3>
-                        <p class="text-xs sm:text-sm text-muted font-light mt-1.5 leading-relaxed">
-                            ${escapeHtml(item.description || '')}
-                        </p>
                     </div>
                 `;
                 card.querySelector('.card-open-btn').addEventListener('click', () => {
                     if (isLocked) {
                         openPinModal(index, item);
                     } else {
-                        openLightbox(index);
+                        openAlbum(item);
                     }
                 });
                 const dlBtn = card.querySelector('.card-download-btn');
@@ -1252,6 +1293,81 @@
             if (window.lucide) lucide.createIcons();
         }
 
+        // ======================== ÁLBUM GALERÍA (01-10 por categoría) ========================
+        // Al tocar una tarjeta se abre el álbum de su categoría: se prueban
+        // assets/galeria/<categoria>/01.jpg ... 10.jpg (o .webp) y solo se
+        // muestran las que existan, numeradas, en B/N -> color al cursor.
+        // Título/leyenda salen de captions.json (titulo/nota, o album_titulo/album_nota).
+        const albumModal = document.getElementById('album-modal');
+        const albumModalGrid = document.getElementById('album-modal-grid');
+        const CATEGORY_FOLDERS = { 'Moda': 'moda', 'Backstage': 'backstage', 'Eventos': 'eventos' };
+        let albumItems = [];
+
+        async function openAlbum(item) {
+            await loadCaptions();
+            const folder = item.folder || CATEGORY_FOLDERS[item.category] || 'moda';
+            document.getElementById('album-modal-kicker').textContent =
+                `NO. ${item.slot || '01'} · ${item.category} · Álbum 01-10`;
+            document.getElementById('album-modal-title').textContent = item.albumTitle || item.title || '';
+            document.getElementById('album-modal-note').textContent = item.albumNote || item.description || '';
+            albumModalGrid.innerHTML = '<p class="col-span-full text-sm text-muted py-10 text-center">Cargando álbum…</p>';
+            document.getElementById('album-modal-empty').classList.add('hidden');
+            albumModal.classList.remove('hidden');
+            albumModal.classList.add('flex');
+            requestAnimationFrame(() => albumModal.classList.remove('opacity-0'));
+            document.body.style.overflow = 'hidden';
+            if (window.lucide) lucide.createIcons();
+
+            const slots = ['01','02','03','04','05','06','07','08','09','10'];
+            const found = await Promise.all(slots.map(async (slot) => {
+                const base = `assets/galeria/${folder}/${slot}`;
+                const url = await probeImageUrl(`${base}.jpg`) || await probeImageUrl(`${base}.webp`);
+                if (!url) return null;
+                const cap = captionEntry('galeria', folder, slot);
+                const usable = cap && !cap._ejemplo;
+                return {
+                    id: `album-${folder}-${slot}`, slot, folder,
+                    title: (usable && cap.titulo) || item.title || `${item.category} ${slot}`,
+                    category: item.category,
+                    description: (usable && cap.nota) || '',
+                    url, localPath: url, locked: false, password: '',
+                    allowDownload: Boolean(usable && cap.descargar)
+                };
+            }));
+            albumItems = found.filter(Boolean);
+            if (albumItems.length === 0 && item.url) {
+                albumItems = [{ ...item, slot: item.slot || '01' }];
+            }
+            albumModalGrid.innerHTML = '';
+            document.getElementById('album-modal-empty').classList.toggle('hidden', albumItems.length > 0);
+            albumItems.forEach((photo, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'album-thumb group relative aspect-[3/4] overflow-hidden bg-surface border border-white/10 cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent';
+                btn.setAttribute('aria-label', `Abrir foto ${photo.slot} ${photo.title}`);
+                btn.innerHTML = `
+                    <img src="${photo.url}" alt="${escapeHtml(photo.title)}" loading="lazy" class="w-full h-full object-cover">
+                    <span class="absolute left-2 bottom-2 px-2 py-0.5 bg-accent text-ink text-[10px] font-mono font-bold">${photo.slot}</span>`;
+                btn.addEventListener('click', () => {
+                    visibleItems = albumItems;
+                    openLightbox(idx);
+                });
+                albumModalGrid.appendChild(btn);
+            });
+        }
+
+        function closeAlbum() {
+            albumModal.classList.add('opacity-0');
+            setTimeout(() => {
+                albumModal.classList.add('hidden');
+                albumModal.classList.remove('flex');
+                document.body.style.overflow = '';
+                renderPortfolio(activeFilter);
+            }, 200);
+        }
+        document.getElementById('album-modal-close').addEventListener('click', closeAlbum);
+        albumModal.addEventListener('click', (e) => { if (e.target === albumModal) closeAlbum(); });
+
         // ======================== LIGHTBOX DE FOTOS ========================
         const lightbox = document.getElementById('lightbox');
         const lightboxImg = document.getElementById('lightbox-img');
@@ -1275,7 +1391,7 @@
             setTimeout(() => {
                 lightbox.classList.add('hidden');
                 lightbox.classList.remove('flex');
-                document.body.style.overflow = '';
+                if (albumModal.classList.contains('hidden')) document.body.style.overflow = '';
             }, 200);
         }
 
@@ -1354,7 +1470,7 @@
                 const idxToOpen = pendingUnlockIndex;
                 closePinModal();
                 renderPortfolio(activeFilter);
-                openLightbox(idxToOpen);
+                openAlbum(item);
             } else {
                 pinError.classList.remove('hidden');
                 pinInput.select();
@@ -1411,6 +1527,8 @@
                     currentLightboxIndex = (currentLightboxIndex + 1) % visibleItems.length;
                     updateLightbox();
                 }
+            } else if (!albumModal.classList.contains('hidden') && e.key === 'Escape') {
+                closeAlbum();
             } else if (!videoLightbox.classList.contains('hidden') && e.key === 'Escape') {
                 closeVideoLightbox();
             } else if (!pinModal.classList.contains('hidden') && e.key === 'Escape') {
@@ -1777,7 +1895,7 @@
             { folder: 'backstage', category: 'Backstage' },
             { folder: 'eventos', category: 'Eventos' }
         ];
-        const GALLERY_SLOTS = ['01', '02', '03', '04', '05', '06', '07', '08'];
+        const GALLERY_SLOTS = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10'];
 
         function probeImageUrl(url) {
             return new Promise((resolve) => {
