@@ -97,3 +97,37 @@ número de slot 01–08** (el mismo número del archivo):
 - No usar `assets/galeria/galeria.json` para captions: ese manifiesto, si
   existe, **sustituye** la autodetección y habría que listar cada foto a
   mano. `captions.json` es solo la capa de textos sobre la autodetección.
+
+## Blog (artículos 01–09, `assets/blog.json`)
+
+Sección **Blog** en la navegación, después de Talleres. Tarjetas de
+artículos **01–09** con el mismo efecto de la galería: al pasar el cursor
+la portada se funde a panel oscuro `#141414` con kicker amarillo
+`#FFE500`, título blanco, leyenda gris y **LEER →**. Al tocar se abre el
+artículo con su texto y galería **01–06**.
+
+| Archivo | Uso |
+|---|---|
+| `assets/blog/01.jpg` … `09.jpg` (o `.webp`) | Portada de cada artículo. Sin portada se ve placeholder «Blog nn». |
+| `assets/blog/<nn>/01.jpg` … `06.jpg` (o `.webp`) | Galería dentro del artículo `nn`. Solo se muestran las que existan; si no hay, se usa la portada. |
+| `assets/blog.json` | Textos editables, sin tocar código. |
+
+Escribir un artículo = editar su slot en `assets/blog.json` y subir
+portada/fotos con esos nombres:
+
+```json
+"01": {
+  "titulo": "Fashion Night Venezuela",
+  "leyenda": "La noche que la pasarela brilló en Maracaibo.",
+  "categoria": "Pasarela",
+  "fecha": "01 ENE 2027",
+  "texto": [
+    "Primer párrafo del artículo…",
+    "Segundo párrafo…"
+  ]
+}
+```
+
+- `texto` es una lista: cada texto entre comillas es un párrafo.
+- Slot vacío = tarjeta placeholder «Artículo nn»; se llena al escribir.
+- Las carpetas `assets/blog/01/`…`09/` se conservan con `.gitkeep`.

@@ -165,7 +165,10 @@
         .gallery-card:focus-within .card-photo:not(.blur-md) { opacity: 0; }
         .album-thumb img { filter: grayscale(1); transition: filter 0.45s ease; }
         .album-thumb:hover img, .album-thumb:focus img { filter: grayscale(0); }
-        #album-modal { transition: opacity 0.2s ease; }
+        #album-modal, #blog-modal { transition: opacity 0.2s ease; }
+        .blog-card:hover .album-panel, .blog-card:focus-within .album-panel { opacity: 1; }
+        .blog-card .card-photo { transition: opacity 0.45s ease, filter 0.45s ease; }
+        .blog-card:hover .card-photo, .blog-card:focus-within .card-photo { opacity: 0; }
 
         /* Transiciones de modales */
         #lightbox, #video-lightbox {
@@ -194,6 +197,8 @@
                     <a href="#reels" class="hover:opacity-50 transition-opacity">Reels</a>
                     <span class="w-1 h-1 rounded-full bg-ink/40 inline-block"></span>
                     <a href="#talleres" class="hover:opacity-50 transition-opacity">Talleres</a>
+                    <span class="w-1 h-1 rounded-full bg-ink/40 inline-block"></span>
+                    <a href="#blog" class="hover:opacity-50 transition-opacity">Blog</a>
                 </nav>
             </div>
 
@@ -226,6 +231,7 @@
                 <a href="#galeria" class="mobile-link py-3.5 hover:opacity-60">Galería</a>
                 <a href="#reels" class="mobile-link py-3.5 hover:opacity-60">Reels</a>
                 <a href="#talleres" class="mobile-link py-3.5 hover:opacity-60">Talleres</a>
+                <a href="#blog" class="mobile-link py-3.5 hover:opacity-60">Blog</a>
                 <a href="#sobre-mi" class="mobile-link py-3.5 hover:opacity-60">Sobre mí</a>
                 <a href="#contacto" class="mobile-link py-3.5 hover:opacity-60">Contacto</a>
                 <button type="button" onclick="openUploadModal(); closeMobileMenu();" class="mobile-link py-3.5 text-left font-semibold uppercase tracking-[0.22em] hover:opacity-60 cursor-pointer">
@@ -398,6 +404,19 @@
             </div>
         </section>
 
+
+        <!-- ======================== 5C. SECCIÓN [ BLOG ] ======================== -->
+        <section id="blog" class="max-w-[1440px] mx-auto px-5 sm:px-8 py-12 md:py-14 border-b border-white/10">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <p class="text-[11px] font-mono uppercase tracking-[0.26em] text-muted mb-3">[ BLOG ]</p>
+                    <h2 class="font-helvetica font-bold text-2xl sm:text-4xl uppercase tracking-tight text-paper">Blog</h2>
+                </div>
+                <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-accent border border-accent/40 px-3 py-1.5 w-fit">01–09</span>
+            </div>
+            <div id="blog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10"></div>
+        </section>
+
         <!-- ======================== 6. SECCIÓN [ SOBRE MÍ ] ======================== -->
         <section id="sobre-mi" class="max-w-[1440px] mx-auto px-5 sm:px-8 py-12 md:py-14 border-b border-white/10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -548,6 +567,23 @@
             </div>
             <div id="album-modal-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
             <p id="album-modal-empty" class="hidden text-sm text-muted py-10 text-center">Aún no hay fotos en este álbum.</p>
+        </div>
+    </div>
+
+
+    <!-- Blog: artículo, texto desde assets/blog.json, galería 01-06 -->
+    <div id="blog-modal" class="fixed inset-0 z-[99] hidden items-start justify-center overflow-y-auto p-4 sm:p-8 opacity-0" style="background:rgba(20,20,20,0.97)" role="dialog" aria-modal="true" aria-label="Artículo del blog">
+        <div class="w-full max-w-[900px] py-6">
+            <div class="flex items-start justify-between gap-4 mb-6">
+                <div>
+                    <p id="blog-modal-kicker" class="text-[11px] font-mono uppercase tracking-[0.24em] text-accent"></p>
+                    <h3 id="blog-modal-title" class="font-helvetica font-bold text-2xl sm:text-4xl uppercase text-paper mt-1"></h3>
+                    <p id="blog-modal-note" class="text-sm text-muted font-light mt-2"></p>
+                </div>
+                <button id="blog-modal-close" type="button" aria-label="Cerrar artículo" class="p-3 border border-white/20 text-paper hover:border-accent hover:text-accent transition-colors cursor-pointer shrink-0"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div id="blog-modal-text" class="space-y-4 text-sm sm:text-base text-paper/85 font-light leading-relaxed max-w-3xl"></div>
+            <div id="blog-modal-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-8"></div>
         </div>
     </div>
 
@@ -1358,6 +1394,90 @@
         document.getElementById('album-modal-close').addEventListener('click', closeAlbum);
         albumModal.addEventListener('click', (e) => { if (e.target === albumModal) closeAlbum(); });
 
+
+        // ======================== BLOG (01-09, assets/blog.json) ========================
+        const blogGrid = document.getElementById('blog-grid');
+        const blogModal = document.getElementById('blog-modal');
+        let blogData = null, blogPromise = null, blogItems = [];
+        function loadBlog() {
+            if (!blogPromise) blogPromise = (async () => {
+                try { const r = await fetch('assets/blog.json', {cache:'no-store'}); if (r.ok) blogData = await r.json(); } catch(_){}
+                return blogData;
+            })();
+            return blogPromise;
+        }
+        async function renderBlog() {
+            if (!blogGrid) return;
+            await loadBlog();
+            const slots = ['01','02','03','04','05','06','07','08','09'];
+            blogItems = await Promise.all(slots.map(async slot => {
+                const e = (blogData && blogData[slot]) || {};
+                const cover = await probeImageUrl(`assets/blog/${slot}.jpg`) || await probeImageUrl(`assets/blog/${slot}.webp`);
+                return { slot, cover, titulo: e.titulo || `Artículo ${slot}`, leyenda: e.leyenda || '',
+                         categoria: e.categoria || 'Blog', fecha: e.fecha || '',
+                         texto: Array.isArray(e.texto) ? e.texto : (e.texto ? [e.texto] : []) };
+            }));
+            blogGrid.innerHTML = '';
+            blogItems.forEach(item => {
+                const card = document.createElement('article');
+                card.className = 'blog-card gallery-card group flex flex-col';
+                const img = item.cover
+                    ? `<img src="${item.cover}" alt="${escapeHtml(item.titulo)}" loading="lazy" class="card-photo w-full h-full object-cover grayscale contrast-110">`
+                    : `<div class="card-photo w-full h-full flex items-center justify-center bg-surface text-muted font-mono text-xs uppercase tracking-[0.24em]">Blog ${item.slot}</div>`;
+                card.innerHTML = `
+                    <button type="button" class="relative w-full aspect-[3/2] overflow-hidden bg-surface border border-white/10 text-left focus:outline-none focus:ring-2 focus:ring-accent cursor-pointer" aria-label="Leer ${escapeHtml(item.titulo)}">
+                        ${img}
+                        <div class="album-panel absolute inset-0 flex flex-col justify-center p-6 sm:p-8">
+                            <span class="text-[10px] font-mono uppercase tracking-[0.24em] text-accent">NO. ${item.slot} · ${escapeHtml(item.categoria)}${item.fecha ? ' · ' + escapeHtml(item.fecha) : ''}</span>
+                            <span class="font-helvetica font-bold text-2xl sm:text-3xl uppercase text-paper leading-tight mt-2">${escapeHtml(item.titulo)}</span>
+                            ${item.leyenda ? `<span class="text-xs sm:text-sm text-muted font-light mt-2 leading-relaxed">${escapeHtml(item.leyenda)}</span>` : ''}
+                            <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-accent mt-4">Leer →</span>
+                        </div>
+                    </button>
+                    <div class="pt-4 pb-5 border-b border-white/10"><span class="text-[10px] font-mono uppercase tracking-[0.22em] text-accent">NO. ${item.slot} · ${escapeHtml(item.categoria)}</span></div>`;
+                card.querySelector('button').addEventListener('click', () => openBlogArticle(item));
+                blogGrid.appendChild(card);
+            });
+            if (window.lucide) lucide.createIcons();
+        }
+        async function openBlogArticle(item) {
+            document.getElementById('blog-modal-kicker').textContent = `NO. ${item.slot} · ${item.categoria}${item.fecha ? ' · ' + item.fecha : ''} · Blog`;
+            document.getElementById('blog-modal-title').textContent = item.titulo;
+            document.getElementById('blog-modal-note').textContent = item.leyenda || '';
+            const textEl = document.getElementById('blog-modal-text');
+            textEl.innerHTML = item.texto.length
+                ? item.texto.map(par => `<p>${escapeHtml(par)}</p>`).join('')
+                : '<p class="text-muted">Artículo en preparación.</p>';
+            const gridEl = document.getElementById('blog-modal-grid');
+            gridEl.innerHTML = '';
+            blogModal.classList.remove('hidden'); blogModal.classList.add('flex');
+            requestAnimationFrame(() => blogModal.classList.remove('opacity-0'));
+            document.body.style.overflow = 'hidden';
+            if (window.lucide) lucide.createIcons();
+            const photos = (await Promise.all(['01','02','03','04','05','06'].map(async slot => {
+                const url = await probeImageUrl(`assets/blog/${item.slot}/${slot}.jpg`) || await probeImageUrl(`assets/blog/${item.slot}/${slot}.webp`);
+                return url ? {slot, url} : null;
+            }))).filter(Boolean);
+            const shown = photos.length ? photos : (item.cover ? [{slot:'01', url:item.cover}] : []);
+            shown.forEach((photo, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'album-thumb group relative aspect-[3/4] overflow-hidden bg-surface border border-white/10 cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent';
+                btn.innerHTML = `<img src="${photo.url}" alt="${escapeHtml(item.titulo)} ${photo.slot}" loading="lazy" class="w-full h-full object-cover"><span class="absolute left-2 bottom-2 px-2 py-0.5 bg-accent text-ink text-[10px] font-mono font-bold">${photo.slot}</span>`;
+                btn.addEventListener('click', () => {
+                    visibleItems = shown.map(ph => ({id:`blog-${item.slot}-${ph.slot}`, title:item.titulo, category:item.categoria, description:item.leyenda||'', url:ph.url, localPath:ph.url, locked:false, allowDownload:false}));
+                    openLightbox(idx);
+                });
+                gridEl.appendChild(btn);
+            });
+        }
+        function closeBlogArticle() {
+            blogModal.classList.add('opacity-0');
+            setTimeout(() => { blogModal.classList.add('hidden'); blogModal.classList.remove('flex'); document.body.style.overflow=''; }, 200);
+        }
+        document.getElementById('blog-modal-close').addEventListener('click', closeBlogArticle);
+        blogModal.addEventListener('click', e => { if (e.target === blogModal) closeBlogArticle(); });
+
         // ======================== LIGHTBOX DE FOTOS ========================
         const lightbox = document.getElementById('lightbox');
         const lightboxImg = document.getElementById('lightbox-img');
@@ -1381,7 +1501,7 @@
             setTimeout(() => {
                 lightbox.classList.add('hidden');
                 lightbox.classList.remove('flex');
-                if (albumModal.classList.contains('hidden')) document.body.style.overflow = '';
+                if (albumModal.classList.contains('hidden') && blogModal.classList.contains('hidden')) document.body.style.overflow = '';
             }, 200);
         }
 
@@ -1517,6 +1637,8 @@
                     currentLightboxIndex = (currentLightboxIndex + 1) % visibleItems.length;
                     updateLightbox();
                 }
+            } else if (!blogModal.classList.contains('hidden') && e.key === 'Escape') {
+                closeBlogArticle();
             } else if (!albumModal.classList.contains('hidden') && e.key === 'Escape') {
                 closeAlbum();
             } else if (!videoLightbox.classList.contains('hidden') && e.key === 'Escape') {
@@ -1982,6 +2104,7 @@
         initPortfolioGallery();
         renderReels();
         renderWorkshops();
+        renderBlog();
 
         // ======================== HERO CARRUSEL ALEATORIO (AUTO-DETECCIÓN 01-08) ========================
         const heroSlidesData = [
