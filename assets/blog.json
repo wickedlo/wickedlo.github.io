@@ -1,0 +1,66 @@
+{
+  "_instrucciones": "Blog de Wicked Lo. Artículos 01-09: portada en assets/blog/<nn>.jpg (o .webp) y galería del artículo en assets/blog/<nn>/01.jpg..06.jpg. Escribe aquí titulo, leyenda, categoria, fecha y texto (lista de párrafos, uno por comillas) sin tocar código. Slots vacíos se muestran como placeholder Artículo nn hasta subir portada/texto.",
+  "01": {
+    "titulo": "",
+    "leyenda": "",
+    "categoria": "Blog",
+    "fecha": "",
+    "texto": []
+  },
+  "02": {
+    "titulo": "",
+    "leyenda": "",
+    "categoria": "Blog",
+    "fecha": "",
+    "texto": []
+  },
+  "03": {
+    "titulo": "",
+    "leyenda": "",
+    "categoria": "Blog",
+    "fecha": "",
+    "texto": []
+  },
+  "04": {
+    "titulo": "",
+    "leyenda": "",
+    "categoria": "Blog",
+    "fecha": "",
+    "texto": []
+  },
+  "05": {
+    "titulo": "",
+    "leyenda": "",
+    "categoria": "Blog",
+    "fecha": "",
+    "texto": []
+  },
+  "06": {
+    "titulo": "",
+    "leyenda": "",
+    "categoria": "Blog",
+    "fecha": "",
+    "texto": []
+  },
+  "07": {
+    "titulo": "",
+    "leyenda": "",
+    "categoria": "Blog",
+    "fecha": "",
+    "texto": []
+  },
+  "08": {
+    "titulo": "",
+    "leyenda": "",
+    "categoria": "Blog",
+    "fecha": "",
+    "texto": []
+  },
+  "09": {
+    "titulo": "",
+    "leyenda": "",
+    "categoria": "Blog",
+    "fecha": "",
+    "texto": []
+  }
+}
