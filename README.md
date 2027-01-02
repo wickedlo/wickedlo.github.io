@@ -14,7 +14,8 @@ subir el archivo con el nombre correcto en su carpeta.
 
 | Carpeta | Archivos esperados | Uso en la página |
 |---|---|---|
-| `assets/01-portada-hero/` | `01.jpg` … `08.jpg` | Carrusel aleatorio de portada (hero). Solo se muestran las que existan. |
+| `assets/01-portada-hero/` | `01.jpg` … `08.jpg` (+ `04.mp4`/`04-poster.jpg`) | Carrusel de portada (hero): video primero, luego fotos. Al pasar el cursor/tocar, panel oscuro con título; clic abre el álbum de esa portada. |
+| `assets/01-portada-hero/<slot>/` | `01.jpg` … `10.jpg` (o `.webp`) | Álbum propio de cada portada hero (p. ej. `04/01.jpg`…`10.jpg` para el video, `02/01.jpg`…`10.jpg` para la foto 02). Si está vacío, el álbum muestra la propia portada. |
 | `assets/galeria/moda/` | `01.jpg` … `08.jpg` (o `.webp`) | Galería, categoría Moda. |
 | `assets/galeria/backstage/` | `01.jpg` … `08.jpg` (o `.webp`) | Galería, categoría Backstage. |
 | `assets/galeria/eventos/` | `01.jpg` … `08.jpg` (o `.webp`) | Galería, categoría Eventos. |
@@ -85,8 +86,9 @@ número de slot 01–08** (el mismo número del archivo):
   con PIN). Ojo: el PIN queda visible en este archivo público; es solo una
   barrera visual, no seguridad real.
 - `reels`: título, nota y categoría de cada clip. `portada`: título/nota se
-  usan como texto alternativo (alt) de la foto de portada; no se pinta texto
-  sobre el hero.
+  muestran en el panel oscuro de la portada hero y como encabezado de su
+  álbum (`portada.04` = video, `portada.02`/`03` = fotos); opcionales
+  `album_titulo`/`album_nota` para un encabezado de álbum distinto.
 - Los textos con `"_ejemplo": true` son los de la plantilla (Silueta en
   Estudio I, Preparación Tras Bastidores, Pasarela Nocturna, etc.): solo se
   ven mientras no haya fotos reales de galería y **nunca** se aplican a una

@@ -163,6 +163,17 @@
         .gallery-card .card-photo { transition: opacity 0.45s ease, filter 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
         .gallery-card:hover .card-photo:not(.blur-md),
         .gallery-card:focus-within .card-photo:not(.blur-md) { opacity: 0; }
+        /* Portadas hero: mismo panel oscuro que la galería. Al hover/foco (o
+           primer toque en móvil) la lámina activa se funde al panel con
+           título/leyenda; el carrusel se pausa para que se pueda leer. */
+        .hero-slide { cursor: pointer; }
+        .hero-slide .hero-media { transition: opacity 0.45s ease, filter 0.7s ease; }
+        #hero-carousel:hover .hero-slide.active .album-panel,
+        #hero-carousel:focus-within .hero-slide.active .album-panel,
+        #hero-carousel.hero-panel-open .hero-slide.active .album-panel { opacity: 1; }
+        #hero-carousel:hover .hero-slide.active .hero-media,
+        #hero-carousel:focus-within .hero-slide.active .hero-media,
+        #hero-carousel.hero-panel-open .hero-slide.active .hero-media { opacity: 0; }
         .album-thumb img { filter: grayscale(1); transition: filter 0.45s ease; }
         .album-thumb:hover img, .album-thumb:focus img { filter: grayscale(0); }
         #album-modal { transition: opacity 0.2s ease; }
@@ -951,12 +962,30 @@
         }
 
         function applyHeroCaption(slide, slot) {
+            // Portada hero: titulo/nota alimentan el panel oscuro y el álbum;
+            // album_titulo/album_nota (opcionales) sobrescriben el encabezado
+            // del álbum. Sin caption, título genérico «Portada nn».
+            const base = {
+                ...slide,
+                slot,
+                category: 'Portada',
+                title: `Portada ${slot}`,
+                description: '',
+                // Álbum propio de esta portada: assets/01-portada-hero/<slot>/01-10
+                albumFolder: `assets/01-portada-hero/${slot}`,
+                albumSection: 'portada',
+                albumSlot: slot
+            };
             const cap = captionEntry('portada', null, slot);
-            if (!cap || cap._ejemplo) return slide;
+            if (!cap || cap._ejemplo) return base;
             const titulo = cap.titulo || cap.title;
-            if (!titulo) return slide;
-            const nota = cap.nota || cap.description;
-            return { ...slide, alt: nota ? `${titulo} — ${nota}` : titulo };
+            const nota = (cap.nota !== undefined) ? cap.nota : cap.description;
+            if (titulo) base.title = titulo;
+            if (nota !== undefined && nota !== null) base.description = nota;
+            if (cap.album_titulo) base.albumTitle = cap.album_titulo;
+            if (cap.album_nota) base.albumNote = cap.album_nota;
+            if (titulo) base.alt = base.description ? `${titulo} — ${base.description}` : titulo;
+            return base;
         }
 
         // Datos de talleres / formaciones
@@ -1304,6 +1333,7 @@
         let albumItems = [];
 
         async function openAlbum(item) {
+            if (typeof stopHeroAutoPlay === 'function') stopHeroAutoPlay();
             await loadCaptions();
             const folder = item.folder || CATEGORY_FOLDERS[item.category] || 'moda';
             document.getElementById('album-modal-kicker').textContent =
@@ -1319,11 +1349,16 @@
             if (window.lucide) lucide.createIcons();
 
             const slots = ['01','02','03','04','05','06','07','08','09','10'];
+            // Galería: assets/galeria/<categoria>/01-10. Portada hero: álbum
+            // propio en assets/01-portada-hero/<slot>/01-10 (item.albumFolder).
+            const albumBase = item.albumFolder || `assets/galeria/${folder}`;
             const found = await Promise.all(slots.map(async (slot) => {
-                const base = `assets/galeria/${folder}/${slot}`;
+                const base = `${albumBase}/${slot}`;
                 const url = await probeImageUrl(`${base}.jpg`) || await probeImageUrl(`${base}.webp`);
                 if (!url) return null;
-                const cap = captionEntry('galeria', folder, slot);
+                const cap = item.albumSection === 'portada'
+                    ? captionEntry('portada', null, item.albumSlot || item.slot)
+                    : captionEntry('galeria', folder, slot);
                 const usable = cap && !cap._ejemplo;
                 return {
                     id: `album-${folder}-${slot}`, slot, folder,
@@ -1335,8 +1370,10 @@
                 };
             }));
             albumItems = found.filter(Boolean);
-            if (albumItems.length === 0 && item.url) {
-                albumItems = [{ ...item, slot: item.slot || '01' }];
+            if (albumItems.length === 0 && (item.poster || item.url)) {
+                // Sin fotos de álbum todavía: se muestra la propia portada
+                // (póster si es el video) como única foto 01.
+                albumItems = [{ ...item, url: item.poster || item.url, slot: '01' }];
             }
             albumModalGrid.innerHTML = '';
             document.getElementById('album-modal-empty').classList.toggle('hidden', albumItems.length > 0);
@@ -1363,6 +1400,12 @@
                 albumModal.classList.remove('flex');
                 document.body.style.overflow = '';
                 renderPortfolio(activeFilter);
+                // Reanuda el hero salvo que el cursor siga sobre él leyendo el panel
+                if (typeof startHeroAutoPlay === 'function' && heroCarouselEl
+                    && !heroCarouselEl.matches(':hover')
+                    && !heroCarouselEl.classList.contains('hero-panel-open')) {
+                    startHeroAutoPlay();
+                }
             }, 200);
         }
         document.getElementById('album-modal-close').addEventListener('click', closeAlbum);
@@ -2066,7 +2109,8 @@
                 .map(({ slide, slot }) => applyHeroCaption(slide, slot));
             const results = await Promise.all(captionedSlides.map(checkImageExists));
             const availableSlides = results.filter(Boolean);
-            const videoSlide = await checkVideoExists(heroVideoSlide);
+            const videoSlideRaw = await checkVideoExists(heroVideoSlide);
+            const videoSlide = videoSlideRaw ? applyHeroCaption(videoSlideRaw, '04') : null;
 
             shuffledHeroSlides = availableSlides.length > 0
                 ? shuffleArray(availableSlides)
@@ -2085,15 +2129,17 @@
             heroDotsContainer.innerHTML = '';
 
             shuffledHeroSlides.forEach((slide, idx) => {
-                const slideEl = document.createElement('div');
-                slideEl.className = `hero-slide ${idx === 0 ? 'active' : ''}`;
-                slideEl.innerHTML = slide.type === 'video' ? `
+                const slideEl = document.createElement('button');
+                slideEl.type = 'button';
+                slideEl.className = `hero-slide ${idx === 0 ? 'active' : ''} block w-full h-full text-left focus:outline-none focus:ring-2 focus:ring-accent focus:ring-inset`;
+                slideEl.setAttribute('aria-label', `Ver álbum ${slide.title || slide.alt || ''}`);
+                const mediaHtml = slide.type === 'video' ? `
                     <video
                         src="${slide.url}"
                         poster="${slide.poster}"
                         data-local-path="${slide.localPath}"
                         aria-label="${escapeHtml(slide.alt)}"
-                        class="hero-video w-full h-full object-cover object-center block"
+                        class="hero-media hero-video w-full h-full object-cover object-center block"
                         autoplay muted loop playsinline preload="auto"
                     ></video>
                 ` : `
@@ -2101,9 +2147,33 @@
                         src="${slide.url}"
                         data-local-path="${slide.localPath}"
                         alt="${escapeHtml(slide.alt)}"
-                        class="w-full h-full object-cover object-center block grayscale contrast-110 group-hover:grayscale-0 transition-all duration-700"
+                        class="hero-media w-full h-full object-cover object-center block grayscale contrast-110 group-hover:grayscale-0"
                     >
                 `;
+                slideEl.innerHTML = mediaHtml + `
+                    <span class="album-panel absolute inset-0 flex flex-col justify-center p-6 sm:p-10 text-left">
+                        <span class="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.24em] text-accent">
+                            NO. ${escapeHtml(slide.slot || String(idx + 1).padStart(2, '0'))} · ${escapeHtml(slide.category || 'Portada')}
+                        </span>
+                        <span class="font-helvetica font-bold text-3xl sm:text-5xl uppercase text-paper leading-tight mt-2">
+                            ${escapeHtml(slide.title || slide.alt || '')}
+                        </span>
+                        ${slide.description ? `<span class="text-sm sm:text-base text-muted font-light mt-2 leading-relaxed max-w-xl">${escapeHtml(slide.description)}</span>` : ''}
+                        <span class="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.22em] text-accent mt-4">
+                            Ver álbum →
+                        </span>
+                    </span>
+                `;
+                slideEl.addEventListener('click', () => {
+                    // Móvil sin hover: primer toque muestra el panel, segundo abre.
+                    const sinHover = window.matchMedia('(hover: none)').matches;
+                    if (sinHover && !heroCarouselEl.classList.contains('hero-panel-open')) {
+                        heroCarouselEl.classList.add('hero-panel-open');
+                        stopHeroAutoPlay();
+                        return;
+                    }
+                    openAlbum(slide);
+                });
                 heroSlidesContainer.appendChild(slideEl);
                 const heroVideoEl = slideEl.querySelector('video');
                 if (heroVideoEl && idx !== 0) heroVideoEl.pause();
@@ -2133,6 +2203,7 @@
             const total = shuffledHeroSlides.length;
             if (total <= 1) return;
             currentHeroIndex = (index + total) % total;
+            if (heroCarouselEl) heroCarouselEl.classList.remove('hero-panel-open');
 
             const slides = heroSlidesContainer.querySelectorAll('.hero-slide');
             const dots = heroDotsContainer.querySelectorAll('button');
@@ -2185,8 +2256,16 @@
         }
 
         if (heroCarouselEl) {
+            // Pausa al hover/foco para leer el panel; reanuda al salir.
             heroCarouselEl.addEventListener('mouseenter', stopHeroAutoPlay);
-            heroCarouselEl.addEventListener('mouseleave', startHeroAutoPlay);
+            heroCarouselEl.addEventListener('mouseleave', () => {
+                heroCarouselEl.classList.remove('hero-panel-open');
+                startHeroAutoPlay();
+            });
+            heroCarouselEl.addEventListener('focusin', stopHeroAutoPlay);
+            heroCarouselEl.addEventListener('focusout', (e) => {
+                if (!heroCarouselEl.contains(e.relatedTarget)) startHeroAutoPlay();
+            });
 
             heroCarouselEl.addEventListener('touchstart', (e) => {
                 touchStartX = e.changedTouches[0].screenX;
