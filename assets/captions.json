@@ -1,10 +1,12 @@
 {
-  "_instrucciones": "Captions de la página de Wicked Lo. Cada foto/reel se identifica por su categoría y su número de slot 01-08 (el mismo número del archivo, p. ej. assets/galeria/moda/01.jpg = galeria.moda.01). Escribe titulo y nota; deja vacíos los que no quieras mostrar. Los marcados con _ejemplo son textos de ejemplo de la plantilla: solo se ven en las tarjetas de ejemplo y NO se aplican a fotos reales; para usar uno en una foto real, edita el texto y borra la línea _ejemplo. Opcional por foto de galería: categoria (Moda/Backstage/Eventos, si quieres mostrarla en otra categoría), descargar (true/false), bloqueada (true/false) y pin. Ojo: el pin queda visible en este archivo público, es solo una barrera visual, no seguridad real.",
+  "_instrucciones": "Captions de la página de Wicked Lo. Cada foto se identifica por categoría y número de slot 01-10 (el mismo número del archivo, p. ej. assets/galeria/moda/01.jpg = galeria.moda.01). titulo y nota se muestran en el panel oscuro al pasar el cursor/tocar la tarjeta y como encabezado del álbum; edítalos aquí cuando quieras, también al subir fotos nuevas, sin tocar código. Opcional por foto: album_titulo y album_nota (encabezado del álbum distinto al de la tarjeta), categoria (Moda/Backstage/Eventos), descargar (true/false), bloqueada (true/false) y pin. Al tocar una tarjeta se abre el álbum de su categoría con las fotos existentes 01-10 de assets/galeria/<categoria>/. Los marcados _ejemplo solo se ven en tarjetas de ejemplo y NO se aplican a fotos reales. Ojo: el pin queda visible en este archivo público, es solo una barrera visual, no seguridad real.",
   "galeria": {
     "moda": {
       "01": {
         "titulo": "SUPER MODELO",
-        "nota": ""
+        "nota": "",
+        "album_titulo": "",
+        "album_nota": ""
       },
       "02": {
         "titulo": "Editorial Monocromático",
@@ -32,6 +34,14 @@
         "nota": ""
       },
       "08": {
+        "titulo": "",
+        "nota": ""
+      },
+      "09": {
+        "titulo": "",
+        "nota": ""
+      },
+      "10": {
         "titulo": "",
         "nota": ""
       }
@@ -70,6 +80,14 @@
       "08": {
         "titulo": "",
         "nota": ""
+      },
+      "09": {
+        "titulo": "",
+        "nota": ""
+      },
+      "10": {
+        "titulo": "",
+        "nota": ""
       }
     },
     "eventos": {
@@ -104,6 +122,14 @@
         "nota": ""
       },
       "08": {
+        "titulo": "",
+        "nota": ""
+      },
+      "09": {
+        "titulo": "",
+        "nota": ""
+      },
+      "10": {
         "titulo": "",
         "nota": ""
       }
