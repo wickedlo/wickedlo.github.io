@@ -1,5 +1,5 @@
 {
-  "_instrucciones": "Captions de la página de Wicked Lo. Cada foto se identifica por categoría y número de slot 01-10 (el mismo número del archivo, p. ej. assets/galeria/moda/01.jpg = galeria.moda.01). titulo y nota se muestran en el panel oscuro al pasar el cursor/tocar la tarjeta y como encabezado del álbum; edítalos aquí cuando quieras, también al subir fotos nuevas, sin tocar código. Opcional por foto: album_titulo y album_nota (encabezado del álbum distinto al de la tarjeta), categoria (Moda/Backstage/Eventos), descargar (true/false), bloqueada (true/false) y pin. Al tocar una tarjeta se abre el álbum de su categoría con las fotos existentes 01-10 de assets/galeria/<categoria>/. Los marcados _ejemplo solo se ven en tarjetas de ejemplo y NO se aplican a fotos reales. Ojo: el pin queda visible en este archivo público, es solo una barrera visual, no seguridad real.",
+  "_instrucciones": "Captions de la página de Wicked Lo. Cada foto se identifica por categoría y número de slot 01-10 (el mismo número del archivo, p. ej. assets/galeria/moda/01.jpg = galeria.moda.01). titulo y nota se muestran en el panel oscuro al pasar el cursor/tocar la tarjeta o la portada hero y como encabezado del álbum; edítalos aquí cuando quieras, también al subir fotos nuevas, sin tocar código. Opcional por foto/portada: album_titulo y album_nota (encabezado del álbum distinto al del panel). En galería también: categoria (Moda/Backstage/Eventos), descargar (true/false), bloqueada (true/false) y pin. Al tocar una tarjeta de galería se abre el álbum de su categoría con las fotos existentes 01-10 de assets/galeria/<categoria>/. Al tocar una portada hero (video 04 y fotos 02, 03, etc.) se abre su álbum propio con las fotos existentes 01-10 de assets/01-portada-hero/<slot>/ (p. ej. el álbum del video va en assets/01-portada-hero/04/01.jpg … 10.jpg; el de la foto 02 en assets/01-portada-hero/02/01.jpg … 10.jpg); si esa carpeta aún no tiene fotos, el álbum muestra la propia portada. La sección portada usa el slot del archivo hero: portada.04 = video 04.mp4, portada.02 = foto 02.jpg, portada.03 = foto 03.jpg. Los marcados _ejemplo solo se ven en tarjetas de ejemplo y NO se aplican a fotos reales. Ojo: el pin queda visible en este archivo público, es solo una barrera visual, no seguridad real.",
   "galeria": {
     "moda": {
       "01": {
@@ -172,35 +172,51 @@
   "portada": {
     "01": {
       "titulo": "",
-      "nota": ""
+      "nota": "",
+      "album_titulo": "",
+      "album_nota": ""
     },
     "02": {
       "titulo": "",
-      "nota": ""
+      "nota": "",
+      "album_titulo": "",
+      "album_nota": ""
     },
     "03": {
       "titulo": "",
-      "nota": ""
+      "nota": "",
+      "album_titulo": "",
+      "album_nota": ""
     },
     "04": {
-      "titulo": "",
-      "nota": ""
+      "titulo": "PASARELA",
+      "nota": "Fashion Night Venezuela",
+      "album_titulo": "",
+      "album_nota": ""
     },
     "05": {
       "titulo": "",
-      "nota": ""
+      "nota": "",
+      "album_titulo": "",
+      "album_nota": ""
     },
     "06": {
       "titulo": "",
-      "nota": ""
+      "nota": "",
+      "album_titulo": "",
+      "album_nota": ""
     },
     "07": {
       "titulo": "",
-      "nota": ""
+      "nota": "",
+      "album_titulo": "",
+      "album_nota": ""
     },
     "08": {
       "titulo": "",
-      "nota": ""
+      "nota": "",
+      "album_titulo": "",
+      "album_nota": ""
     }
   }
 }
